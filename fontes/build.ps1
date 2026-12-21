@@ -22,7 +22,7 @@ $oldBuildInfo = if (Test-Path -LiteralPath $buildInfoPath) { [IO.File]::ReadAllT
 New-Item -ItemType Directory -Path $application,$documentation -Force | Out-Null
 $date = Get-Date -Format 'dd/MM/yyyy'
 $buildInfo = "static class BuildInfo { public const string Date = `"$date`"; }"
-[IO.File]::WriteAllText($buildInfoPath, $buildInfo + [Environment]::NewLine)
+[IO.File]::WriteAllText($buildInfoPath, $buildInfo + "`n")
 $promoted = $false
 Push-Location $repo
 try {
