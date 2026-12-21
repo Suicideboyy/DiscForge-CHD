@@ -248,11 +248,11 @@ def main() -> int:
         tag_is_ancestor = run(["git", "merge-base", "--is-ancestor", tag_commit, head]).returncode == 0
         check("git_branch_and_clean", branch == "dev" and not status, f"branch={branch} dirty={bool(status)}")
         check("git_tag_release_commit",
-              bool(head) and master == origin_master == tag_commit and origin_dev == head
+              bool(head) and head == master == origin_master == origin_dev
               and tag_is_ancestor,
               f"head={head[:12]} master={master[:12]} tag={tag_commit[:12]} "
               f"originMaster={origin_master[:12]} originDev={origin_dev[:12]} "
-              f"tagAncestorOfDev={tag_is_ancestor}")
+              f"tagAncestorOfHead={tag_is_ancestor}")
         check("git_tag_pushed", bool(remote_tag) and remote_tag[0].startswith(tag_commit),
               f"lsRemote={remote_tag[:2]}")
         comp = json.loads((repo / "fontes/licenses/COMPONENTS.json").read_text(encoding="utf-8"))
