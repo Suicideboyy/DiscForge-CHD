@@ -1,16 +1,15 @@
-
 sealed partial class MainWindow
 {
-    readonly Stopwatch clock = new();
-    readonly SystemPerformance performance = new();
-    readonly DispatcherTimer timer = new();
-    bool sampling;
-
-    // Avoid overlapping samples; counter collection stays off the UI thread.
     async Task RefreshTelemetry()
     {
+        if (closed) return;
         elapsed.Text = $"{(int)clock.Elapsed.TotalHours:00}:{clock.Elapsed.Minutes:00}:{clock.Elapsed.Seconds:00}";
-        if (sampling || closed) return;
+        headerElapsed.Text = Localization.T("Elapsed: ") + elapsed.Text;
+        RefreshProgressSpeedEta();
+        double? speedMiB = currentSpeedMiBps;
+        double? eta = currentEtaSeconds;
+
+        if (sampling) return;
         sampling = true;
         try
         {
@@ -19,15 +18,33 @@ sealed partial class MainWindow
             cpu.Text = sample.CpuPercent.HasValue ? $"{sample.CpuPercent:N1}%" : "N/A";
             disk.Text = $"{Localization.T("Read: ")}{Rate(sample.ReadBytesPerSecond)}\n"
                 + $"{Localization.T("Write: ")}{Rate(sample.WriteBytesPerSecond)}";
-            // Plotly strip is a best-effort visual layer: one snapshot per tick,
-            // history stays in telemetry.js (90 points via extendTraces maxPoints).
-            _ = telemetry.PostSnapshotAsync(TelemetrySnapshot.From(sample, stage.Value, batch.Value));
-            if (running) await game.RetryAsync();
+            bool telemetryRunning = running && !progress.PauseRequested && !progress.CancelRequested
+                && progress.Stage != ProgressTracker.Cleanup && progress.EntryActive;
+            if (!progress.CanEstimate) { speedMiB = null; eta = null; }
+            telemetry.PostSnapshotAsync(TelemetrySnapshot.From(sample, stage.Value, batch.Value,
+                speedMiB, eta, telemetryRunning));
         }
-        catch (Exception ex) { if (!closed) disk.Text = "Metrics unavailable: " + ex.Message; }
+        catch (Exception ex)
+        {
+            if (!closed)
+            {
+                disk.Text = Localization.T("Metrics unavailable") + ": " + ex.Message;
+                telemetry.ReportFailure(ex.Message);
+            }
+        }
         finally { sampling = false; }
     }
 
-    static string Rate(double? bytes) => bytes.HasValue ? $"{bytes.Value / 1048576:N1} MiB/s" : "N/A";
+    static string FormatEta(double seconds)
+    {
+        if (!double.IsFinite(seconds) || seconds < 0) return "—";
+        if (seconds < 1) return "< 1 s";
+        int total = (int)Math.Round(seconds);
+        if (total < 60) return total + " s";
+        if (total < 3600) return $"{total / 60:00}:{total % 60:00}";
+        return $"{total / 3600:00}:{total % 3600 / 60:00}:{total % 60:00}";
+    }
 
+    static string Rate(double? bytes) => bytes.HasValue
+        ? $"{bytes.Value / 1048576:N1} MiB/s" : "N/A";
 }

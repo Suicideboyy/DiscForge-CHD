@@ -21,14 +21,36 @@ static class FileSystemPaths
             StringComparison.OrdinalIgnoreCase);
     }
 
+    static readonly Regex ReservedDeviceName = new(
+        @"^(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|CLOCK\$|COM[1-9]|LPT[1-9])(?:\..*)?$",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
     public static string ResolveArchivePath(string root, string relative)
     {
         if (String.IsNullOrWhiteSpace(relative) || Path.IsPathRooted(relative) || relative.Contains(':'))
         {
             throw new IOException("Absolute or invalid archive path: " + relative);
         }
+        string normalized = relative.Replace('/', '\\');
+        if (normalized.IndexOf('\0') >= 0)
+            throw new IOException("Invalid archive path: " + relative);
+        // Directory entries commonly end with a separator (for example "Empty/");
+        // the trailing separator is not a path segment itself.
+        normalized = normalized.TrimEnd('\\');
+        if (normalized.Length == 0)
+            throw new IOException("Unsafe archive path: " + relative);
+        foreach (string segment in normalized.Split('\\'))
+        {
+            if (segment.Length == 0 || segment == "." || segment == ".."
+                || segment.EndsWith('.') || segment.EndsWith(' ')
+                || segment.Any(c => c < 32 || "<>:\"|?*".Contains(c))
+                || ReservedDeviceName.IsMatch(segment))
+            {
+                throw new IOException("Unsafe archive path: " + relative);
+            }
+        }
 
-        string p = Path.GetFullPath(Path.Combine(root, relative.Replace('/', '\\')));
+        string p = Path.GetFullPath(Path.Combine(root, normalized));
         if (!IsInside(p, root))
         {
             throw new IOException("Caminho fora da pasta permitida: " + relative);
@@ -53,6 +75,28 @@ static class FileSystemPaths
             foreach (string f in EnumerateFiles(d))
             {
                 yield return f;
+            }
+        }
+    }
+
+    // Called only after the input-folder lock is held, so owned native-* work
+    // directories left by an abruptly terminated previous run can be recovered.
+    public static void CleanupStaleWorkDirectories(string root)
+    {
+        if (!Directory.Exists(root)) return;
+        EnsureNoLinks(root);
+        foreach (string directory in Directory.GetDirectories(root))
+        {
+            string name = Path.GetFileName(directory);
+            if (!name.StartsWith("native-", StringComparison.OrdinalIgnoreCase)) continue;
+            try
+            {
+                EnsureNoLinks(directory);
+                DeleteWorkDirectory(directory, root);
+            }
+            catch (Exception ex)
+            {
+                CrashReporter.Write("Warning: stale temporary recovery: " + ex.Message);
             }
         }
     }

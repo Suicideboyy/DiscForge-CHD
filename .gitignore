@@ -1,16 +1,47 @@
+# Local builds, IDE state and temporary artifacts
 temp/
 cache/
 *.log
 *.tmp
-*.user
+*.cache
+*.pdb
+*.nupkg
+*.snupkg
 .vs/
+.vscode/
+.idea/
+.aider*
+*.suo
+*.user
+TestResults/
+coverage/
+.coverage
+
+# Build outputs
+**/bin/
+**/obj/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local environment and credentials
 .env
 .env.*
+.venv/
+venv/
+
+# Local distributions, DEV installations and user data
 versoes/
 versions/
-.aider*
-fontes/bin/
-fontes/obj/
-*.pdb
-BuildTools/**/bin/
-BuildTools/**/obj/
+
+# Release archives and disc images are never committed at the repository root
+/*.zip
+/*.7z
+/*.iso
+/*.chd
+audit.json
+Thumbs.db
+.DS_Store

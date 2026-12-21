@@ -1,0 +1,1 @@
+P1.1 concluída (DEV): LZMA2 128MiB corrigido (auto 128/256MiB, manual até 512), pré-extração controlada (+38,5%), espaço livre, retentativa, log PT/EN, filas 100-5000; Batman/Champions 7z→CHD verificados; 172 testes, gate 30/30, revisão P0=P1=P2=P3=0, produção 2.7.0 intacta; sem commit/push.

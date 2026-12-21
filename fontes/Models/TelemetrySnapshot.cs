@@ -1,8 +1,5 @@
 
-// Plotly telemetry messages: C# snapshots flow one way to telemetry.html via
-// CoreWebView2.PostWebMessageAsJson. The JavaScript side owns history (90 points).
-// Field names stay PascalCase so telemetry.js reads them without translation.
-
+// Native telemetry snapshot: C# owns values, history and native XAML chart rendering.
 sealed class TelemetrySnapshot
 {
     public string Type => "sample";
@@ -10,10 +7,14 @@ sealed class TelemetrySnapshot
     public double? CpuPercent { get; set; }
     public double? ReadMiBps { get; set; }
     public double? WriteMiBps { get; set; }
+    public double? SpeedMiBps { get; set; }
+    public double? RemainingSeconds { get; set; }
     public double StagePercent { get; set; }
     public double BatchPercent { get; set; }
+    public bool Running { get; set; }
 
-    public static TelemetrySnapshot From(PerformanceSample sample, double stage, double batch)
+    public static TelemetrySnapshot From(PerformanceSample sample, double stage, double batch,
+        double? speedMiBps = null, double? remainingSeconds = null, bool running = false)
     {
         const double Mebibyte = 1048576.0;
         return new TelemetrySnapshot
@@ -22,42 +23,24 @@ sealed class TelemetrySnapshot
             CpuPercent = sample.CpuPercent,
             ReadMiBps = sample.ReadBytesPerSecond / Mebibyte,
             WriteMiBps = sample.WriteBytesPerSecond / Mebibyte,
+            SpeedMiBps = speedMiBps,
+            RemainingSeconds = remainingSeconds,
             StagePercent = stage,
-            BatchPercent = batch
+            BatchPercent = batch,
+            Running = running
         };
     }
 }
 
-// Theme tokens sent once the telemetry document is ready (and on HighContrast change).
-// Keeps Plotly colors aligned with VisualTheme without hardcoding palettes in JS.
-sealed class TelemetryTheme
+sealed class TelemetryHistoryPoint
 {
-    public string Type => "theme";
-    public string Accent { get; set; } = "#A78BFA";
-    public string Amber { get; set; } = "#FBBF24";
-    public string Teal { get; set; } = "#5EEAD4";
-    public string Ink { get; set; } = "#E2E8F0";
-    public string Muted { get; set; } = "#94A3B8";
-    public string Surface { get; set; } = "#1E1C35";
-    public bool HighContrast { get; set; }
-
-    static string Hex(Microsoft.UI.Xaml.Media.SolidColorBrush brush)
-    {
-        var color = brush.Color;
-        return $"#{color.R:X2}{color.G:X2}{color.B:X2}";
-    }
-
-    public static TelemetryTheme Current()
-    {
-        return new TelemetryTheme
-        {
-            Accent = Hex(VisualTheme.Accent),
-            Amber = "#FBBF24",
-            Teal = Hex(VisualTheme.Teal),
-            Ink = Hex(VisualTheme.Ink),
-            Muted = Hex(VisualTheme.Muted),
-            Surface = Hex(VisualTheme.Surface),
-            HighContrast = VisualTheme.HighContrast
-        };
-    }
+    public string Timestamp = "";
+    public double? CpuPercent;
+    public double? ReadMiBps;
+    public double? WriteMiBps;
+    public double? SpeedMiBps;
+    public double? RemainingSeconds;
+    public double StagePercent;
+    public double BatchPercent;
+    public bool Running;
 }

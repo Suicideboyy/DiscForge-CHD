@@ -55,12 +55,18 @@ static class EmailDraft
             Address = "SMTP:" + recipient };
         var file = new Attachment { Position = uint.MaxValue, Path = reportPath,
             Name = System.IO.Path.GetFileName(reportPath) };
-        IntPtr toPointer = Marshal.AllocHGlobal(Marshal.SizeOf<Recipient>());
-        IntPtr filePointer = Marshal.AllocHGlobal(Marshal.SizeOf<Attachment>());
+        IntPtr toPointer = IntPtr.Zero;
+        IntPtr filePointer = IntPtr.Zero;
+        bool toInitialized = false;
+        bool fileInitialized = false;
         try
         {
+            toPointer = Marshal.AllocHGlobal(Marshal.SizeOf<Recipient>());
+            filePointer = Marshal.AllocHGlobal(Marshal.SizeOf<Attachment>());
             Marshal.StructureToPtr(to, toPointer, false);
+            toInitialized = true;
             Marshal.StructureToPtr(file, filePointer, false);
+            fileInitialized = true;
             var message = new Message
             {
                 Subject = AppInfo.DisplayName + " bug report",
@@ -78,10 +84,10 @@ static class EmailDraft
         }
         finally
         {
-            Marshal.DestroyStructure<Recipient>(toPointer);
-            Marshal.DestroyStructure<Attachment>(filePointer);
-            Marshal.FreeHGlobal(toPointer);
-            Marshal.FreeHGlobal(filePointer);
+            if (toInitialized) Marshal.DestroyStructure<Recipient>(toPointer);
+            if (fileInitialized) Marshal.DestroyStructure<Attachment>(filePointer);
+            if (toPointer != IntPtr.Zero) Marshal.FreeHGlobal(toPointer);
+            if (filePointer != IntPtr.Zero) Marshal.FreeHGlobal(filePointer);
         }
     }
 }

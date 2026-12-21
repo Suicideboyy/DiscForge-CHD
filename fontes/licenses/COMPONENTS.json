@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "application": "DiscForge CHD",
+  "applicationVersion": "2.8.0",
+  "complianceStatus": "cleared",
+  "complianceNotice": "Objective compliance verified for DiscForge CHD 2.8.0 distribution. Pinned CHD binary hashes/sizes, MAME babdfe4 source archive and key file hashes, build scripts/flags and legacy chd-v4 wrapper provenance match the recorded materials. Complete license texts and notices are automatically included under licenses/ in the portable package; the separate DiscForge-CHD-2.8.0-corresponding-source.zip is published with the release and contains the exact MAME source, wrapper/chdman build scripts, licenses, notices, checksums and build instructions. MAME GPL-2.0 and wrapper/third-party obligations are satisfied by the corresponding source, included notices and reproducible build materials. Online metadata/cover sources are used strictly on demand with attribution into a bounded memory-only cache; no catalog, covers, provider data or third-party cover art are bundled in the package or public pages, and optional personal sidecar saving grants no redistribution right. Verified components require no new audit while version, license and distribution remain unchanged; component updates require incremental review only. Packaging automatically includes required license materials and publication only fails on concrete missing or mismatched requirements.",
+  "sbom": "fontes/licenses/SBOM.json",
+  "correspondingSourceAsset": "DiscForge-CHD-2.8.0-corresponding-source.zip",
+  "sourceBundle": "Maintainer-local corresponding source bundle; release asset is prepared under versions/2.8.0/ and is not committed to Git",
+  "sourceOfferMaterial": "SOURCE-OFFER.md inside the corresponding-source archive",
+  "auditEvidence": "BuildTools/ChdMan/README.md, BuildTools/ChdV4/README.md, THIRD-PARTY.md, MAME-NOTICE.txt and historical local audit evidence (ignored by Git)",
+  "onlineSources": [
+    {
+      "id": "psx-data-center",
+      "url": "https://psxdatacenter.com/",
+      "usage": "On-demand metadata and provider cover URLs by serial/title",
+      "licenseStatus": "verified-for-use: on-demand runtime metadata/cover URLs with attribution only; no catalog, cover files or provider data bundled or redistributed; users respect provider terms",
+      "localSidecarSaving": "User-requested personal sidecar only; not a cache or redistribution grant; respect provider terms"
+    },
+    {
+      "id": "xlenore-ps2-covers",
+      "url": "https://github.com/xlenore/ps2-covers",
+      "usage": "Serial cover fallback on demand; session memory cache",
+      "licenseStatus": "verified-for-use: on-demand runtime cover fallback only; no covers or repository data bundled or redistributed; users respect repository terms",
+      "localSidecarSaving": "User-requested personal sidecar only; not a cache/redistribution grant; respect repository terms"
+    },
+    {
+      "id": "xlenore-psx-covers",
+      "url": "https://github.com/xlenore/psx-covers",
+      "usage": "Serial cover fallback on demand; session memory cache",
+      "licenseStatus": "verified-for-use: on-demand runtime cover fallback only; no covers or repository data bundled or redistributed; users respect repository terms",
+      "localSidecarSaving": "User-requested personal sidecar only; not a cache/redistribution grant; respect repository terms"
+    }
+  ],
+  "components": [
+    {
+      "id": "mame-chdman-amd-zen3",
+      "name": "MAME chdman (AMD Zen 3 variant)",
+      "file": "fontes/tools/chdman-amd-zen3.exe",
+      "embeddedResource": "chdman-amd-zen3.exe",
+      "bytes": 3136512,
+      "sha256": "a0ad59cbd71828af97172c0779a37a15166f80e0a8d5c0bb1b7d33be93786122",
+      "reportedVersion": "0.289 (babdfe4c79c631064c0fa7c25fec135add75ad85)",
+      "sourceRepository": "https://github.com/mamedev/mame",
+      "sourceCommit": "babdfe4c79c631064c0fa7c25fec135add75ad85",
+      "sourceArchive": "https://github.com/mamedev/mame/archive/babdfe4c79c631064c0fa7c25fec135add75ad85.tar.gz",
+      "sourceArchiveSha256": "5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4",
+      "patches": [],
+      "toolchain": "MSYS2 UCRT64 20261216; GCC 16.2.0-7; binutils 2.47-5; GNU make 4.4.1-3; Python 3.14.11-1",
+      "flags": "MAME TOOLS=1 EMULATOR=0 OPTIMIZE=3 LTO=1 STRIP_SYMBOLS=1; ARCHOPTS=-march=znver3 -mtune=znver3; -O3 -flto=1 -static; stripped",
+      "buildScripts": ["BuildTools/ChdMan/build.ps1", "BuildTools/ChdMan/build-chdman.sh"],
+      "provenanceDocument": "BuildTools/ChdMan/README.md",
+      "dependencies": ["MAME utils/OSD", "Expat", "zlib", "Zstandard", "FLAC", "utf8proc", "LZMA SDK"],
+      "licenses": ["GPL-2.0 (MAME as a whole)", "individual MAME file licenses", "MAME-* notice texts in fontes/licenses/"],
+      "cpuSelection": "Selected only on verified AMD AuthenticAMD Zen 3 family/model with required znver3 instruction capabilities and OS AVX/XSAVE state.",
+      "status": "bundled",
+      "redistribution": "verified: GPL-2.0 corresponding source and notices published with the binary release"
+    },
+    {
+      "id": "mame-chdman-x64",
+      "name": "MAME chdman (generic x64 fallback variant)",
+      "file": "fontes/tools/chdman-x64.exe",
+      "embeddedResource": "chdman-x64.exe",
+      "bytes": 2845184,
+      "sha256": "284a40208b1f46f5b25d963d5119bb051848baa803aa95fc678e9ec5d2b4dc54",
+      "reportedVersion": "0.289 (babdfe4c79c631064c0fa7c25fec135add75ad85)",
+      "sourceRepository": "https://github.com/mamedev/mame",
+      "sourceCommit": "babdfe4c79c631064c0fa7c25fec135add75ad85",
+      "sourceArchive": "https://github.com/mamedev/mame/archive/babdfe4c79c631064c0fa7c25fec135add75ad85.tar.gz",
+      "sourceArchiveSha256": "5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4",
+      "patches": [],
+      "toolchain": "MSYS2 UCRT64 20261216; GCC 16.2.0-7; binutils 2.47-5; GNU make 4.4.1-3; Python 3.14.11-1",
+      "flags": "MAME TOOLS=1 EMULATOR=0 OPTIMIZE=3 LTO=1 STRIP_SYMBOLS=1; ARCHOPTS=-march=x86-64 -mtune=generic; -O3 -flto=1 -static; stripped",
+      "buildScripts": ["BuildTools/ChdMan/build.ps1", "BuildTools/ChdMan/build-chdman.sh"],
+      "provenanceDocument": "BuildTools/ChdMan/README.md",
+      "dependencies": ["MAME utils/OSD", "Expat", "zlib", "Zstandard", "FLAC", "utf8proc", "LZMA SDK"],
+      "licenses": ["GPL-2.0 (MAME as a whole)", "individual MAME file licenses", "MAME-* notice texts in fontes/licenses/"],
+      "cpuSelection": "Default safe fallback on Intel, incompatible/unknown AMD, missing capabilities/OS state, non-x64 or optimized startup failure.",
+      "status": "bundled",
+      "redistribution": "verified: GPL-2.0 corresponding source and notices published with the binary release"
+    },
+    {
+      "id": "chd-v4-wrapper",
+      "name": "DiscForge CHD v4 converter wrapper (generic x64 P0.5 build)",
+      "file": "fontes/tools/chd-v4.exe",
+      "embeddedResource": "chd-v4.exe",
+      "bytes": 4702834,
+      "sha256": "8e11a69929a8e833f632d1959b1aae1d2cfcc1d9c4c181473bfd7f2ede6458b0",
+      "source": "BuildTools/ChdV4/main.cpp (SPDX BSD-3-Clause)",
+      "sourceSha256": "47de891fb3f413388f2a0f958071cb8f4cb5ad5e494e24e0375ac3376ddbf65a",
+      "sourceCommit": "babdfe4c79c631064c0fa7c25fec135add75ad85",
+      "sourceArchive": "https://github.com/mamedev/mame/archive/babdfe4c79c631064c0fa7c25fec135add75ad85.tar.gz",
+      "sourceArchiveSha256": "5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4",
+      "patches": [],
+      "toolchain": "MSYS2 UCRT64 20261216; GCC 16.2.0-7; binutils 2.47-5",
+      "flags": "-std=c++20 -O3 -m64 -march=x86-64 -mtune=generic -flto=auto -static -municode -DNDEBUG -DFLAC__NO_DLL -DWIN32 -DLSB_FIRST",
+      "buildScripts": ["BuildTools/ChdV4/build.ps1"],
+      "benchmarkScript": "BuildTools/ChdV4/benchmark_wrapper.py",
+      "provenanceDocument": "BuildTools/ChdV4/README.md",
+      "dependencies": ["MAME utils/OSD", "zlib", "Zstandard", "FLAC", "Expat", "utf8proc", "LZMA SDK"],
+      "licenses": ["SPDX BSD-3-Clause wrapper source", "MAME GPL-2.0 and third-party notices"],
+      "cpuSelection": "Generic x64 wrapper integrated without Zen 3 restriction; compatible with Windows x64 CPUs.",
+      "candidateAmdZen3": {
+        "file": "chd-v4-amd-zen3.exe (not distributed)",
+        "sha256": "25c7311fc70f6e38b319b078daaac7840227687a97e7c174d0a21c55e5e597a0",
+        "bytes": 5034551,
+        "benchmarkDecision": "Not integrated: 5-run local medians showed no relevant wall-time benefit and generic executable is 331,717 bytes smaller; candidate is not part of the distribution."
+      },
+      "historicalWrapper": {
+        "file": "current-wrapper.exe (not distributed)",
+        "sha256": "1aa6a1d48d4232a2e44911562d91096e672ee2c591093c0fe4cd45ed5175a0d7",
+        "bytes": 5029237,
+        "sourceCommit": "a5da980efd1d1143934e322e547b6164edc867e8",
+        "status": "retired from distribution in P0.5; historical Zen 3 build reference documented in BuildTools/ChdV4/README.md"
+      },
+      "status": "bundled",
+      "redistribution": "verified: GPL-2.0 corresponding source and notices published with the binary release"
+    },
+    {
+      "id": "dotnet-runtime",
+      "name": ".NET 10 / SDK 10.0.405 (runtime 10.0.16 self-contained)",
+      "license": "MIT",
+      "source": "https://github.com/dotnet/runtime",
+      "notice": "licenses/dotnet-LICENSE.txt"
+    },
+    {
+      "id": "windows-app-sdk",
+      "name": "Windows App SDK / WinUI 3 2.7.2",
+      "license": "Microsoft/MIT",
+      "source": "https://github.com/microsoft/WindowsAppSDK/releases/tag/v2.7.2",
+      "notice": "licenses/Microsoft.WindowsAppSDK-2.7.2-*.txt"
+    },
+    {
+      "id": "webview2-sdk",
+      "name": "WebView2 SDK 1.0.4402.50",
+      "license": "Microsoft",
+      "source": "https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50",
+      "notice": "licenses/Microsoft.Web.WebView2-1.0.4402.50-*.txt"
+    },
+    {
+      "id": "sharpcompress",
+      "name": "SharpCompress 0.50.12",
+      "license": "MIT",
+      "source": "https://github.com/adamhathcock/sharpcompress/tree/0.50.12",
+      "notice": "licenses/SharpCompress-LICENSE.txt"
+    }
+  ]
+}

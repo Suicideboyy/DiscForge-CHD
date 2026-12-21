@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DiscForge CHD v4 wrapper benchmark report",
+  "type": "object",
+  "required": ["environment", "runs", "binaries", "summary"],
+  "properties": {
+    "environment": { "type": "object" },
+    "runs": { "type": "integer", "minimum": 5 },
+    "binaries": { "type": "object" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "required": ["executable_bytes", "integrity"],
+          "properties": {
+            "executable_bytes": { "type": "integer" },
+            "wall_median_seconds": { "type": "number" },
+            "cpu_median_seconds": { "type": "number" },
+            "peak_memory_bytes": { "type": "integer" },
+            "chd_bytes": { "type": "integer" },
+            "integrity": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -2,6 +2,26 @@
 static class MachineInfo
 {
     public static readonly int LogicalProcessors = DetectProcessors();
+    public static readonly long TotalPhysicalMemoryBytes = DetectRamBytes();
+
+    static long DetectRamBytes()
+    {
+        try
+        {
+            var status = new MemoryStatusEx();
+            status.Length = (uint)System.Runtime.InteropServices.Marshal.SizeOf<MemoryStatusEx>();
+            if (GlobalMemoryStatusEx(ref status) && status.TotalPhys > 0)
+                return (long)status.TotalPhys;
+        }
+        catch (Exception) { }
+        try
+        {
+            long total = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes;
+            if (total > 0) return total;
+        }
+        catch (Exception) { }
+        return 0;
+    }
 
     static int DetectProcessors()
     {
@@ -23,4 +43,22 @@ static class MachineInfo
 
     [DllImport("kernel32.dll")]
     static extern uint GetActiveProcessorCount(ushort groupNumber);
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct MemoryStatusEx
+    {
+        public uint Length;
+        public uint MemoryLoad;
+        public ulong TotalPhys;
+        public ulong AvailPhys;
+        public ulong TotalPageFile;
+        public ulong AvailPageFile;
+        public ulong TotalVirtual;
+        public ulong AvailVirtual;
+        public ulong AvailExtendedVirtual;
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    static extern bool GlobalMemoryStatusEx(ref MemoryStatusEx status);
 }

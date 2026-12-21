@@ -1,0 +1,1 @@
+P1.0.1 concluída: UI compacta/arredondada 1-4 colunas, processamento horizontal com ETA real, log adaptável/maximizável sem duplicatas/perda, telemetria nativa temporal, conversão real verificada/extraída, benchmarks representativos 64MB; 163/163 testes, revisão P0-P3=0, DEV gate 30/30, produção 2.7.0 intacta, G8 open-blocked; sem commit/push.

@@ -1,0 +1,1 @@
+P1.2 concluída (DEV): identificação online-first sem banco/catálogo local; leitura local SYSTEM.CNF/BOOT/BOOT2, normalização de seriais, metadados PSX Data Center e capas xlenore sob demanda, cache LRU só em memória, limites/Retry-After/cancelamento; 184 testes, gate P1.2 30/30, revisão P0=P1=P2=P3=0, produção 2.7.0 intacta; sem commit/push.

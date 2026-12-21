@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download DiscForge CHD 2.8.0 portable for Windows x64, with checksums, manifest, source archive and requirements.">
+  <title>Download — DiscForge CHD 2.8.0</title>
+  <link rel="icon" href="assets/discforge-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="DiscForge CHD home">
+        <img src="assets/discforge-logo.png" width="34" height="34" alt="">
+        <span>DiscForge CHD<small>Windows x64 · Version 2.8.0</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="download.html" aria-current="page">Download</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="breadcrumbs"><a href="index.html">Home</a> / Download</p>
+    <section aria-labelledby="title">
+      <h1 id="title">Download DiscForge CHD 2.8.0</h1>
+      <p class="lead">Portable Windows x64 release. Extract the complete ZIP to an empty folder and run <code>DiscForge-CHD.exe</code> from its root. No installer or separate runtime is required.</p>
+    </section>
+
+    <section class="section" aria-labelledby="assets-title">
+      <div class="download-grid">
+        <div class="card">
+          <h2 id="assets-title">Release assets</h2>
+          <ul class="asset-list">
+            <li>
+              <a href="https://github.com/Suicideboyy/DiscForge-CHD/releases/download/v2.8.0/DiscForge-CHD-2.8.0-win-x64.zip">DiscForge-CHD-2.8.0-win-x64.zip</a>
+              <span>Portable application · 2.8.0</span>
+            </li>
+            <li>
+              <a href="https://github.com/Suicideboyy/DiscForge-CHD/releases/download/v2.8.0/SHA256.txt">SHA256.txt</a>
+              <span>SHA-256 checksums for release assets</span>
+            </li>
+            <li>
+              <a href="https://github.com/Suicideboyy/DiscForge-CHD/releases/download/v2.8.0/DiscForge-CHD-2.8.0-manifest.txt">DiscForge-CHD-2.8.0-manifest.txt</a>
+              <span>Per-file sizes and SHA-256 hashes of the portable package</span>
+            </li>
+            <li>
+              <a href="https://github.com/Suicideboyy/DiscForge-CHD/releases/download/v2.8.0/DiscForge-CHD-2.8.0-source.zip">DiscForge-CHD-2.8.0-source.zip</a>
+              <span>Application source snapshot for this release</span>
+            </li>
+            <li>
+              <a href="https://github.com/Suicideboyy/DiscForge-CHD/releases/download/v2.8.0/DiscForge-CHD-2.8.0-corresponding-source.zip">DiscForge-CHD-2.8.0-corresponding-source.zip</a>
+              <span>Separate MAME/CHD corresponding source and build instructions</span>
+            </li>
+          </ul>
+        </div>
+        <aside class="card" aria-labelledby="verify-title">
+          <h2 id="verify-title">Checksum</h2>
+          <p>Portable ZIP SHA-256:</p>
+          <code class="checksum" id="package-sha256">41b508ee11d0fcfa0fc74850266935df60c7777ae811b39896d8c15e69fdee46</code>
+          <p class="meta">Size: <span id="package-size">100488984</span> bytes</p>
+          <p>Verify in PowerShell:</p>
+          <pre><code>Get-FileHash .\DiscForge-CHD-2.8.0-win-x64.zip -Algorithm SHA256</code></pre>
+          <p class="notice">The checksum is also published in <code>SHA256.txt</code> and the package contents are listed with per-file hashes in the manifest.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="requirements-title">
+      <div class="section-head">
+        <h2 id="requirements-title">System requirements</h2>
+      </div>
+      <div class="grid cols-2">
+        <ul class="list card">
+          <li><strong>Windows 10 version 2004 (build 19041) or newer</strong>; Windows 11 recommended.</li>
+          <li><strong>Windows x64 processor.</strong> Automatic CHDman selection uses AMD Zen 3 on verified compatible CPUs and generic x64 otherwise.</li>
+          <li><strong>No separate runtime installation.</strong> .NET 10, Windows App SDK and bundled CHD tools are included; the interface uses native WinUI controls without a WebView2 control or Evergreen Runtime, and 7-Zip is not required.</li>
+          <li><strong>Disk space</strong> for input images, temporary extracted images and output CHD files. Extraction uses disk-backed temporary workspaces.</li>
+          <li><strong>Internet optional.</strong> Conversion works offline; online metadata and covers are requested only when enabled.</li>
+        </ul>
+        <div class="card muted">
+          <h3>What is in the portable ZIP</h3>
+          <ul class="list">
+            <li>Compiled application, launcher, runtime and bundled CHD tools.</li>
+            <li>English user guide and English/Brazilian Portuguese documentation.</li>
+            <li>License texts, third-party notices, component manifest and CycloneDX SBOM.</li>
+            <li>No source code, tests, fixtures, developer tools, preferences, logs, analysis index, stored covers, personal paths or game data.</li>
+          </ul>
+          <p><a href="documentation.html">Installation and usage documentation</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="notes-title">
+      <div class="card">
+        <h2 id="notes-title">Release notes and verification</h2>
+        <p>Read the <a href="changelog.html">changelog</a> for the 2.8.0 highlights and preserved version history. Third-party components and the verified compliance status for 2.8.0 are described in <a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/THIRD-PARTY.md">THIRD-PARTY.md</a> and included in the package under <code>licenses/</code>.</p>
+        <p class="notice">Compliance is verified against concrete requirements: pinned binary/source hashes, license texts and notices included in the package, and the complete corresponding-source archive published as a separate asset and never included inside the portable ZIP.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>DiscForge CHD 2.8.0 · Windows x64 portable</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="download.html">Download</a>
+        <a href="documentation.html">Documentation</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD">GitHub</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD/issues">Issues</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/THIRD-PARTY.md">Licenses</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

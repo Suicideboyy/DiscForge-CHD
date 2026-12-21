@@ -1,33 +1,63 @@
 
 sealed partial class MainWindow
 {
+    static UIElement PageHeading(string title, string subtitle)
+    {
+        var body = new StackPanel { Spacing = 2 };
+        body.Children.Add(VisualTheme.PageTitle(Localization.T(title)));
+        body.Children.Add(VisualTheme.Meta(Localization.T(subtitle)));
+        return body;
+    }
+
+    void UpdateAboutChdman()
+    {
+        var selection = BundledTools.Selection;
+        string variant = selection == null
+            ? Localization.T("Unavailable")
+            : selection.Variant == ChdmanVariant.Custom
+                ? Localization.T("Custom override") : selection.DisplayName;
+        string reason = selection?.Reason ?? BundledTools.PreparationError ?? "";
+        var v4 = ChdmanSelector.EvaluateChdV4(BundledTools.Cpu);
+        string wrapper = v4.Compatible
+            ? Localization.T("Generic x64 (compatible with this CPU)")
+            : Localization.T("Generic x64 (requires Windows x64)");
+        aboutChdman.Text = "CHDman: MAME " + ChdmanSelector.MameVersion
+            + " • commit " + ChdmanSelector.MameCommit
+            + "\n" + Localization.T("Active variant") + ": " + variant
+            + "\n" + Localization.T("Selection reason") + ": " + reason
+            + "\n" + Localization.T("CHD v4 wrapper") + ": " + wrapper;
+    }
+
     UIElement BuildAbout()
     {
-        var page = new StackPanel { Padding = new Thickness(24), Spacing = VisualTheme.GapXL };
-        page.Children.Add(BuildPageHeading(Localization.T("About"),
-            Localization.T("Convert PS1 and PS2 disc images to verified CHDs.")));
+        var page = new StackPanel { Padding = new Thickness(16, 14, 16, 16), Spacing = 14 };
+        page.Children.Add(PageHeading("About", "Convert PS1 and PS2 disc images to verified CHDs."));
         var info = VisualTheme.Section("", "About DiscForge CHD");
-        // The shell carries the name only, so the page keeps the visible version.
         var release = VisualTheme.Text(
-            Localization.T("VERSION ") + AppInfo.Version + " · " + Localization.T("Built on ")
-            + BuildInfo.Date);
-        release.FontWeight = Microsoft.UI.Text.FontWeights.SemiBold;
+            Localization.T("VERSION ") + AppInfo.DisplayVersion + " · " + Localization.T("Built on ")
+            + BuildInfo.Date, 12, true);
         info.Children.Add(release);
         var technologies = "C# 14 • .NET 10 • Windows x64"
-            + "\nWinUI 3 / Windows App SDK 2.5.1 • WebView2 1.0.4191.47"
-            + "\nSharpCompress 1.0.0"
-            + "\n\nCHDman: MAME 0.289, 14/09/2026"
-            + "\nC++20 / GCC 16.2 / Zen 3 / LTO. "
-            + (Localization.IsPortuguese ? "Binário original preservado." : "Original binary preserved.")
-            + "\n" + (Localization.IsPortuguese ? "Capas" : "Covers")
+            + "\nWinUI 3 / Windows App SDK 2.7.2 (native controls)"
+            + "\nSharpCompress 0.50.12"
+            + "\nC++20 / GCC 16.2 / LTO"
+            + "\n" + (Localization.IsPortuguese ? "Metadados" : "Metadata")
+            + ": PSX Data Center. "
+            + (Localization.IsPortuguese ? "Capas" : "Covers")
             + ": xlenore/ps2-covers, xlenore/psx-covers. "
             + (Localization.IsPortuguese ? "Os componentes de terceiros pertencem aos seus autores."
                 : "Third-party components remain with their authors.");
-        info.Children.Add(VisualTheme.Text(technologies));
-        page.Children.Add(VisualTheme.Card(info));
+        aboutChdman.FontSize = 12;
+        aboutChdman.TextWrapping = TextWrapping.Wrap;
+        UpdateAboutChdman();
+        info.Children.Add(aboutChdman);
+        var techBlock = VisualTheme.Meta(technologies);
+        techBlock.TextWrapping = TextWrapping.Wrap;
+        info.Children.Add(techBlock);
+        page.Children.Add(VisualTheme.Card(info, 16));
         var report = new Button();
         VisualTheme.Secondary(report);
-        report.Content = Localization.T("Report issue");
+        AppIcons.SetButton(report, AppGlyph.Warning, Localization.T("Report issue"));
         report.HorizontalAlignment = HorizontalAlignment.Left;
         report.Click += async (_, _) => await ReportIssueAsync();
         page.Children.Add(report);

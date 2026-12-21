@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DiscForge CHD permanent test suite report",
+  "type": "object",
+  "required": ["suite", "exit_code", "counts", "category_counts", "results"],
+  "properties": {
+    "suite": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "exit_code": { "type": "integer", "enum": [0, 1, 2] },
+    "environment": { "type": "object" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer" }
+    },
+    "category_counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "type": "integer" }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "status", "duration_seconds"],
+        "properties": {
+          "id": { "type": "string" },
+          "category": { "type": "string" },
+          "description": { "type": "string" },
+          "status": { "type": "string", "enum": ["PASS", "FAIL", "BLOCKED", "NOT RUN", "SKIP"] },
+          "duration_seconds": { "type": "number", "minimum": 0 },
+          "detail": { "type": "string" },
+          "error": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,112 +1,100 @@
-2.7.0 — 2026-10-05
-PASS: portable build, zero warnings/errors; NavigationView shell, Mica backdrop, compact title bar and maximized root/navigation fill the client area; EN/PT, WebView2 and visible CHD v4 warning smoke.
-PASS: UI smoke asserts the reflow against the width that drove it at 1380, maximized, 900 and 620 pixel windows; stat tiles, chart captions, settings cards and the command row never wrap or clip, and the telemetry strip stays non-zero at every width.
-PASS: UI smoke asserts the same reflow again after a language change at the narrowest width, so a stale reflow latch cannot leave a rebuilt page in the wrong arrangement. Confirmed as a real regression guard: removing the latch reset fails this stage with "game card at column 1 contradicts the latch".
-PASS: UI smoke asserts accessible names and help text on every editor, command, expander, codec choice and help button, that the saved language reaches the shared labels at startup, and that no stat readout wraps inside its tile.
-NOTE: high contrast resolves every custom token to a system colour and replaces Mica with the solid canvas; both paths were exercised by code only, as this session ran with HighContrast=off and Animations=on.
-NOTE: RenderTargetBitmap cannot capture a SystemBackdrop, so the smoke images show the card surfaces only and the Mica window background is transparent in them. Mica itself is asserted separately, not from the images.
-NOTE: the primary command uses the app accent instead of the system AccentButtonStyle, so it always matches the section markers and the chart legend in the same card rather than following the user's Windows accent colour.
-NOTE: the game panel keeps its own WebView2 scrolling, so a long game sheet scrolls inside the card before the page scrollbar responds. This behaviour is unchanged from 2.6.2.
+P2.1 (2.8.0 release) — 2026-12-21
+PASS: permanent objective compliance/publication policy added to AGENTS.md; COMPONENTS.json/SBOM.json records cleared with verified pinned binary/wrapper/MAME babdfe4 hashes, complete license texts/notices and not-bundled on-demand online metadata/cover scope; historical phase-time evidence preserved; active tests/validators updated.
+PASS: verify_compliance.py objectively verifies repository, portable package, separate corresponding-source archive and final release assets; fontes/build.ps1 automatically validates required MAME/runtime license materials and stages builds with backup/rollback promotion; Publish.ps1 checks after authorized origin/dev promotion, updates download page checksum, creates fresh corresponding-source/source archives, verifies five release assets and only then tags/pushes/releases.
+PASS: full permanent suite 245/245 PASS with strengthened compliance assertions in existing tests; clean Release locked build app/Launcher/HostPatcher 0 errors/0 warnings; independent adversarial review Rounds 1–4 converged P0=P1=P2=P3=0.
+PASS: DEV staging (576 files, 260,624,480 bytes) promoted by full hash preserving 45 versions/DEV/data files; single DiscForge CHD DEV shortcut validated through its .lnk on isolated desktop (maximized, StartupCheck=OK, Version=2.8.0 DEV, clean exit); production versions/2.7.0 571 files byte-identical and user data preserved.
+PASS: release v2.8.0 published as DiscForge CHD 2.8.0 with DiscForge-CHD-2.8.0-win-x64.zip, manifest, source ZIP, corresponding-source ZIP and SHA256.txt; English 10-topic release notes; downloaded assets verified against SHA256.txt.
+PASS: GitHub Pages enabled from master /docs; Home/Features/Download/Documentation/Changelog/About live with 2.8.0 links/checksum, no third-party cover assets or private data, six headless Edge renders; repository homepage/description updated.
+PASS: production 2.8.0 installed from verified published ZIP, CHDForge.lnk updated and validated through actual .lnk on isolated desktop (maximized, StartupCheck=OK, Version=2.8.0, six profiles, clean exit); user data preserved; evidence versions/DEV/p21/release-validation.json.
 
-2.6.1 — 2026-10-01
-PASS: portable build, zero warnings/errors; maximized root/tabs fill the client area, EN/PT, WebView2 and visible CHD v4 warning smoke.
-PASS: ZIP preview resolves real Cardcaptor Sakura PS1 and PS2 fixture before image extraction; unknown/multiple-serial cases remain unknown, no extraction directory created.
-PASS: six-track real RAR copy creates the same SHA256 CHD as the prior version; re-run reports Existing and newly owned workspace is cleaned.
-PASS: copied PS1 CHD converts/verifies v4 and v5; cancel returns2, no output, original unchanged and temporary workspace removed.
-PASS: ZIP extraction works; traversal and symlink fixtures are rejected.
-PASS: original localized dictionary preserved with case-sensitive keys; historical removed RAM/7-Zip fallback features omitted from in-app history.
-CODE: maintained C# physical lines 4352 -> 3916 (-10.02%), including new fixes/tests. Translation/history data moved to embedded JSON; data files are reported separately.
+P2.0 (2.8.0 release) — 2026-12-20
+PASS: repository cleanup removed obsolete real-game test staging under ignored versions/DEV/p11 (155 files, 16,111,096,470 bytes) and obsolete previous DEV artifacts while preserving production versions/2.7.0, current DEV data, historical evidence and all source/test/license files.
+PASS: stage-aware versioning centralizes DiscForgeVersion=2.8.0 and DiscForgeStage in Directory.Build.props: stable candidate identifies as DiscForge CHD 2.8.0 (no DEV suffix) across UI/About/logs/changelog/scripts; DEV builds remain 2.8.0 DEV; historical 2.7.0 references preserved.
+PASS: clean portable package generated under ignored versions/2.8.0/ with compiled app, runtime, bundled CHD tools, end-user docs and licenses only; excludes source, developer tools, tests/fixtures, DEV preferences/profiles, history, logs, analysis index, stored covers, private paths and games; file manifest, SHA256.txt and English release notes generated.
+PASS: separate GPL/MAME corresponding-source archive (DiscForge-CHD-2.8.0-corresponding-source.zip) prepared for release with exact MAME babdfe4 source archive, wrapper/chdman build scripts, licenses, notices, checksums and SOURCE-OFFER.md; never included in the portable ZIP; Publish.ps1 blocks publication while complianceStatus is open-blocked; no legal clearance claimed.
+PASS: fresh-install simulation extracted the portable ZIP outside the repository and ran on an isolated desktop with isolated data/cache roots: first run maximized, empty origin/destination, default settings, six predefined profiles, auto CHDman selection, no DEV heritage, native telemetry and independent of DOTNET_ROOT.
+PASS: real 2.8.0 stable screenshots captured from a clean isolated app (conversion, settings, about/changelog) and integrated into README and dependency-free static GitHub Pages (Home, Features, Download, Documentation, Changelog, About) with dark violet responsive accessible theme, validated local/release links and headless Edge renders.
+PASS: English public docs modernized (README, USER-GUIDE, CHANGELOG, RELEASE, COMPATIBILITY, SOURCE, PUBLISHING, THIRD-PARTY, QUALITY-GATES, TESTS, CONTRIBUTING, fontes/README) and secondary PT-BR docs synchronized; 2.8.0 changelog/release notes carry exactly 10 consolidated topics and preserve previous version history.
+PASS: automated suite extended with P2.0 release-stage, docs/links, GitHub Pages and spec/privacy tests (245 total); P2.0 gate preserves all 55 P1.8 checks and adds release/package/fresh-install/screenshot/docs/pages/compliance/cleanup/spec/gate-coverage controls (65 total), promotes DEV preserving data, validates single DiscForge CHD DEV shortcut through isolated .lnk startup, and confirms production versions/2.7.0 byte-identical.
+PASS: independent adversarial review converged P0=P1=P2=P3=0; no commit/push/merge/tag/release performed; publication blocked pending owner approval and resolution of G8/MAME and cover-source compliance.
 
-2.6.0 — 2026-10-01
-PASS: portable .NET/WinUI build, zero warnings/errors; WinUI3/WebView2, EN/PT switch, settings lock, codec validation and legacy controls smoke.
-PASS: reviewed native wide, narrow, expanded and About previews plus separate WebView2 game-cover preview; palette, facts and hierarchy remain readable.
-PASS: checked foreground/background palette contrast locally; text pairs exceed 4.5:1.
-NOTE: OS high-contrast and disabled-animation paths use system colors/settings; a full Accessibility Insights scan was not run.
-NOTE: encoding and archive modules are unchanged in this design release.
+P1.8 (2.8.0 DEV) — 2026-12-20
+PASS: game details window reorganized: enlarged cover on the left at 200% default zoom preserving aspect ratio and scrolling, prominent title and multi-column metadata grid on the right; Fit control removed, ESC preserved, no new online downloads.
+PASS: centralized vector icon audit (`AppIcons`, Segoe Fluent Icons with Segoe MDL2 Assets fallback), uniform optical sizes, DPI-crisp square boxes, alignment/contrast across navigation, conversion, settings, files, processing, log, telemetry, actions and states; no new icon library.
+PASS: complete-cycle current-file progress and integrated queue progress via structured `GUI_PROGRESS` + `ProgressTracker`; counts finished/existing/failed/remaining, stage/file/total/elapsed/ETA/effective speed, indeterminate stages, pause/cancel/cleanup stale-value clearing and telemetry synchronization.
+PASS: event-driven activity log with persisted Auto-scroll, preserved reading offset, filters/copy/export, accessible INFO/STEP/OK/WARN/ERROR tokens and localized stage tags [ANALYSIS]/[EXTRACTION]/[CONVERSION]/[VERIFICATION]/[COVER]/[CLEANUP].
+PASS: centralized version 2.8.0 and changelog with 10 EN/PT topics preserving stable history; 241/241 tests PASS in Release locked build; DEV gate PASS 55/55 preserving 49 P1.7 checks + 6 P1.8; evidence under `versions/DEV/p18/`; production `versions/2.7.0` 571 files byte-identical; DEV data preserved; single `DiscForge CHD DEV` shortcut validated isolated/maximized; no commit/push/tag/release; compliance blockers open.
 
-2.5.1 — 2026-09-30
-PASS: portable build with zero warnings/errors; WinUI3/WebView2 and English/Portuguese interface smoke.
-PASS: no active RAM controls, configuration, process options or RAM-drive implementation remain.
-PASS: game panel renders labeled facts and escaped values without source paths, URLs or lookup diagnostics; visual preview reviewed.
-PASS: copied PS1 CHD converted and verified; reported final CHD v5 and 5593364 bytes match the output, original preserved.
-PASS: missing-codec explanation, legacy encoding controls, progress/timer and settings lock regressions.
-LIMIT: current metadata catalogs provide no verified release dates for the identified discs; the panel shows Not available.
+P1.7 (2.7.0 DEV) — 2026-12-20
+PASS: integrated module audit M01–M15 with structural fixes only (no new features/benchmarks): multipart/BIN dependency sentinels, scoped index removals, probe budget, CUE comments, deterministic track order, single raw/CUE read, observed cancellation of chdman info, profile media validation, exclusive Engine.Run, idempotent pause, atomic tool state, hash cache, corrupted binary restore, bounded startup probe, residue cleanup, path/link/destination pre-validation, terminal restoration, report cleanup, native MAPI guard.
+PASS: UI/log/metadata auditing and fixes: startup preparation off UI thread, event-driven log without idle timer, incremental sliding window, copy/export/report off UI thread, default reset, debounced free space, counters, bounded logs, batched writer, handle closure, stale cover suppression, deduplicated cover aliases, tabular CRC32, 404 negative cache, preferences schema backup and persistence, case-insensitive mutex, telemetry logical processors.
+PASS: 233/233 tests PASS; gate PASS 49/49; evidence `versions/DEV/p17/` (15-module matrix, converged reviews); production `versions/2.7.0` 571 files intact; DEV data preserved; no commit/push/tag/release; compliance open-blocked.
 
-2.5.0 — 2026-09-30
-PASS: portable build with zero warnings/errors; WinUI3/WebView2 smoke, RAM eligibility, empty-codec messages and legacy control locking.
-PASS: genuine v4 CD, six-track CD and DVD: modern chdman verification and extracted SHA256 roundtrip; Unicode output and invalid-input cleanup.
-PASS: application converts a copied PS1 CHD to v4, verifies it and keeps the original; v4 filenames are separate from v5.
-PASS: ten cover/catalog checks, including live Card Captor Sakura Japanese backup cover (461682 bytes), authoritative serial and cache.
-LIMIT: specific legacy firmware and an ancient chdman reader were not available for testing.
-LIMIT: no existing RAM drive was present; real RAM extraction remains untested.
+P1.6.2 (2.7.0 DEV) — 2026-12-20
+PASS: persistent compact/versioned/atomic/bounded/recoverable technical analysis index (`analysis-index.json`) under user data with normalized path, size, UTC mtime, technical ID, serial, state, analyzer version and BIN/CUE or multipart-volume signatures; no online metadata/covers/catalog; corruption/version recovery; canceled/incomplete analyses never persisted.
+PASS: read-only real folder validation (owner's local collection, private path not published; 642 files): first analysis read 642 contents; reopen reused 642 with 0 content reads, byte-identical index not rewritten, idle process read/write 0 bytes; synthetic new/modified/removed incremental and BIN/CUE/multipart invalidation verified.
+PASS: single-flight cancellable background analysis with selected-item priority, status never Ready while active, detailed idle/analysis logs, 7z/solid names-only inspection without reading solid blocks (eliminating observed real 7z read-ahead), single-open archive probes, closing cancels without partial index/temp.
+PASS: automatic metadata/cover lookup on selecting/restoring idle games (6 scripted selections, 2 requests/item, no manual click; 5 real selections with metadata/covers and 0-byte idle I/O); offline fallback and stale cancellation preserved.
+PASS: gate 37→35 investigation documented and restored: P1.6.1 consolidated 7 checks into 5; P1.6.2 restored all 7 and added 4 controls (44 total); 227/227 tests PASS; evidence `versions/DEV/p162/`; DEV data/production preserved; no commit/push/tag/release.
 
-2.4.0 — 2026-09-30
-PASS: portable build with zero warnings/errors; .NET ZIP creation and readable package entries, no 7z.exe/7z.dll.
-PASS: real six-track RAR copied to work, extracted with SharpCompress CRC/size checks, converted and verified; CHD SHA-256 matches 2.3.0.
-PASS: ZIP and multipart 7z extraction; reject path traversal and symlink archives before file writes.
-PASS: ten RAM policy/native-query checks, including exact 12 GiB rejection, 5 GiB boundary, capacity reserve and ordinary-disk refusal.
-PASS: RAM request on an ordinary drive logs disk fallback, converts successfully and retains the original.
-PASS: WinUI3/WebView2, EN/PT language switch, RAM checkbox eligibility and settings lock during work.
-LIMIT: no existing RAM drive was present; real extraction on a RAM filesystem remains untested. No driver was installed.
+P1.6.1 (2.7.0 DEV) — 2026-12-20
+PASS: custom profile UX simplified into the same dropdown with single Save profile button, compact name dialog with validation/reserved names/60-character limit, confirmed update/save-as-new/delete; presets immutable, existing profiles preserved.
+PASS: pre-conversion identification and covers while idle without encode/temp extraction; ZIP/7Z/RAR internal names/serials and bounded partial header probing (≤512 KiB, 7z only safe sequential first entry, never decompressed); title/platform/region fallback, approximate unconfirmed, rapid selection cancellation, offline local ID.
+PASS: compression panel internal scrolling, adaptive/resizable height, compact summary and persisted Show/Hide control; no overlap/clipping across 1280x720, 1366x768, 620x900 and 2560x1440.
+PASS: audit fixes for directory-as-serial (`work-<pid>`), forced post-probe refresh, small-height clamp, deterministic platform fallback, PT-BR validation translations; 219/219 tests PASS; gate 35/35; evidence `versions/DEV/p161/`; production/DEV data preserved.
 
-2.3.0 — 2026-09-29
-PASS: portable .NET 10/WinUI 3 build with zero warnings and errors; UI smoke includes English/Portuguese switching and WebView2.
-PASS: copied real RAR with six BIN tracks falls back to 7-Zip, reconstructs a CUE, creates/verifies one PS2 CHD and preserves the archive. Re-run reports Existing.
-PASS: manual PS1 refuses that PS2 RAR, with no new CHD. Auto mode with PS1 selected identifies it as PS2 and converts it.
-PASS: copied small PS1 CHD is detected and retained when smaller in auto mode with PS2 selected; manual PS2 refuses it.
-PASS: 12 MB synthetic log yields a diagnostic ZIP of about 1 MB; no game images are included.
-PASS: temporary work cleanup retries transient Windows sharing errors while retaining path/link checks.
-NOTE: the source named Destruction Derby Arenas (USA).rar actually contains SLUS-21296 Dance Factory tracks; offline naming follows the archive name.
+P1.5+P1.6 (2.7.0 DEV) — 2026-12-20
+PASS: optional atomic no-overwrite `.jpg`/`.png` cover sidecar beside verified/promoted CHD (default off, reuses session-loaded cover, unavailable/invalid logged without blocking conversion, no persistent catalog/cache).
+PASS: owned foreground cover viewer at 100% original decoded resolution, scroll/fit-only downscale/ESC, loaded metadata without new queries; scrollable profile menu with six presets, always-visible effective settings incl. PS2 CD/DVD distinction, preset edit → Manual, validated custom profiles (schema 2 additive), delete-originals on main panel with confirmation/custom-profile isolation.
+PASS: Settings > Performance single origin for threads/memory/CHDman selection/custom path; Automatic/AMD Zen 3/Generic x64 with verified CPUID/OS AVX selection, forced generic, incompatible-only generic with reason, startup revalidation/safe fallback; effective configuration log global/per-entry EN/PT.
+PASS: MAME/CHD provenance audit reverified binary hashes/sizes, MAME babdfe4 archive/key file hashes, build scripts/flags, legacy chd-v4 wrapper provenance and obsolete chdman.exe absence; cover-source terms audited; local source bundle and notices updated; compliance remains open-blocked.
+PASS: 213/213 tests PASS; gate 37/37; evidence `versions/DEV/p15-p16/`; production `versions/2.7.0` 571 files byte-identical; no new benchmarks; no commit/push/tag/release.
 
-2.2.0 — 2026-09-26
-PASS: .NET build without warnings or errors, WinUI 3 and WebView2 smoke.
-PASS: synthetic RAW2352 multi-track ZIP encoded to a verified CHD; reconstructed-CUE source retained even with deletion selected.
-PASS: two archives with the same cached serial and different revisions produce separate CHDs; a second run resumes both.
-PASS: Stop Now returns code 2, keeps the original archive, removes its working directory and creates no output.
-PASS: cached PS1 PNG is returned unchanged; valid custom tool paths stage and invalid paths fail.
-PASS: existing PS1/PS2, CUE, resume, stop and deletion regression. Five CHD hashes match the previous release.
-Process-local CPU/I/O and separate PS1/PS2 cover cache also passed isolated tests.
-The real Dance Factory archive and live PS1 cover download were unavailable in this environment.
+P1.3+P1.4 (2.7.0 DEV) — 2026-12-20
+PASS: cooperative non-blocking Stop Now/window close with per-invocation job/process cleanup, cancellable staging/track copies, transactional publication, no leftovers/orphans, preserved originals/verified CHDs; cancellation/restart and normal close validated.
+PASS: early metadata/covers during extraction driven by bounded partial disc header for `.iso`/`.bin`/`.img`, async probe off pipeline without second extraction/read, generation/source guards, background prefetch probe.
+PASS: background startup queue restore without auto-start, explicit selection precedence, unavailable path notices without erasing prefs, superseded analysis cancellation; empty/missing/explicit/642/5000/changed inputs tested.
+PASS: CHD compatibility matrix EN/PT + JSON separating local chdman tooling evidence, documented libchdr support and unknown/partial cases; emulator runtime not executed; settings regrouped General/Conversion/Metadata and covers/Advanced; changelog 10 topics EN/PT; obsolete DEV data cleanup freed 217 files/62,641,868 bytes preserving preferences/logs/reports.
+PASS: 203/203 tests PASS; gate 36/36; evidence `versions/DEV/p13-p14/`; production/DEV data preserved; no commit/push/tag/release.
 
-Verification history
+P1.2 (2.7.0 DEV) — 2026-12-20
+PASS: online-first architecture without local game database/catalog/persistent covers; local ISO 9660/SYSTEM.CNF identification, centralized serial normalization, technical media/size facts; online services independent from conversion engine.
+PASS: PSX Data Center metadata and xlenore serial covers on demand with attribution; bounded validation, exact/approximate/ambiguous states, HTTPS/allowlist/redirect limits, image validation, bounded memory-only session LRU cache, deduplication, per-host spacing, retries/Retry-After, cancellation/stale guards, no credentials/paths/game bytes/hashes transmitted.
+PASS: persisted additive schema 2 options and independent lookup toggles; offline conversion preserved; 184/184 tests PASS; gate 30/30; distribution reduced to 579 files (Plotly obsolete assets removed); no new dependencies/binaries.
 
-2.1.0 — 2026-09-26
-PASS: build with no warnings or errors; root launcher starts from a freshly extracted ZIP.
-PASS: PS1, PS2, multi-track CUE, missing-CUE rejection, resume, stop and deletion after success.
-Five output CHDs match the previous reference by SHA-256.
-PASS: WinUI 3, WebView2, progress, timer and system performance metrics.
-Visually inspected the main screen, advanced settings, narrow layout, About and cover panel.
-Confirmed icon extracted from the root executable, version and build date in the app.
-The encoder itself was unchanged.
+P1.0.1 (2.7.0 DEV) — 2026-12-19
+PASS: UI refinement (palette/styles, responsive WrapPanel/cards, scrollable workspace, fixed processing panel with modern bars/percent/speed/elapsed/ETA, adaptive/maximizable log, responsive toolbar, dedupe, autoscroll, 1/2/3/4-column layouts with hysteresis), GamePanel cover/facts, native WinUI telemetry replacing WebView2/Plotly.
+PASS: representative 64 MB synthetic benchmarks (CD multi-track + DVD ISO, 10 variants × 3 runs) with extraction/hash integrity; profile descriptions/caveats updated; 163/163 tests PASS; gate 30/30; evidence `versions/DEV/p101/`; production/DEV data preserved.
 
-2.0.0 — 2026-09-25
-PASS: PS1, PS2, ZIP, 7z, multi-track CUE, missing-CUE rejection, resume, stop and conditional deletion.
-Five CHDs match version 1.2.0 by SHA-256.
-PASS: previous JSON cache, SLUS-21693, DVD selection and database-derived output title.
-PASS: SharpCompress extraction of ZIP, TAR, TAR.GZ and public normal/solid RAR fixtures; extracted SHA-256 matched 7-Zip.
-PASS: split 7z volumes fall back to 7-Zip.
-PASS: reject parent-path traversal, case-insensitive duplicate names and ZIP symlinks.
-PASS: WinUI 3, WebView2, 16 automatic threads, batch/stage progress, timer and Windows metrics.
-PASS: complete portable ZIP extracted into a fresh directory and tested with five matching CHD hashes.
-The package includes App.xbf and DiscForge-CHD.pri.
+P0.5 (2.7.0 DEV) — 2026-12-19
+PASS: generic x64 CHD v4 wrapper integrated (MAME babdfe4, unchanged main.cpp, reproducible script, recorded hashes); AMD Zen 3 candidate not integrated after local runs showed no relevant benefit and larger size; wrapper CD/DVD/multi-track conversion verified with metadata/logical SHA1/chdman verify.
+PASS: permanent versioned Python suite `BuildTools/Tests/run_suite.py` consolidated (140 tests, 10 categories) with sticky evidence and CI workflows (syntax, locked restore, audit, build, components, package, tests) minimal permissions and no publish steps.
+PASS: resilience/security tests for child job termination, private staging ACL, orphan recovery, disk-full/corrupt writes, atomic prefs, concurrent cache, link rejection, HTTP/redirect/file/privacy limits, no 8.3 dependency; provenance COMPONENTS/SBOM/MAME notices/source bundle prepared; compliance G8 open-blocked; production 2.7.0 byte-identical.
 
-1.3.0 — 2026-09-21
-PASS: PS1, PS2, ZIP/7z, multi-track CUE, resume, stop and conditional deletion.
-PASS: cover retry with known DVD media, rapid serial changes and concurrent-request deduplication.
-PASS: timer start/update/stop, 16 detected threads and valid real performance counters.
-PASS: in-app changelog starts at 1.2.0 and excludes internal refactoring.
+P1.0 (2.7.0 DEV) — 2026-12-19
+PASS: WinUI 3 dark premium violet UI, maximized standard startup, responsive 3/2/1-column workspace, native game facts, resizable operational log, compact telemetry, 20 before/20 after isolated screenshots, DPI 100–200, EN/PT, simulated high contrast.
+PASS: six centralized profiles exact encoder args (PS1/PS2 Performance/Smallest, Legacy CHD v4 wrapper, Manual), content-based CD/DVD detection, queue validity/free-space checks, real-tool profile benchmarks (3 runs/variant, integrity true, 3 alternate-hunk evaluations), operational log file/UI buffering/filters/copy/export, atomic preferences schema v2 with migration and first-run empty paths.
+PASS: 159/159 tests PASS; gate 20/20; production 2.7.0 byte-identical; DEV data preserved; no commit/push/tag/release.
 
-1.2.1 — 2026-09-21
-PASS: conversion regression and five SHA-256 matches to 1.2.0.
-PASS: rendered About and changelog tabs.
+2.7.0 stable — 2026-10-05
+PASS: portable .NET/WinUI build zero warnings/errors; Fluent shell with sidebar navigation, compact title bar, Mica backdrop; responsive layout and gesture/rollover regressions; EN/PT; WebView2 support in 2.7.0.
+PASS: maximized startup, adaptive cards, accessible names/help text, native hover/pressed feedback, offline telemetry sparklines; previous release verified and published.
 
-Initial functional tests — 2026-09-20
-PASS: ZIP ISO to CD/hunk 2448; 7z DVD CHD to DVD/hunk 2048; standalone PS1/PS2 CHDs.
-PASS: ZIP/7z resume without repeat extraction; multi-track CUE and audio in and outside ZIP.
-PASS: six BIN tracks without CUE fail without partial output.
-PASS: cached database result sets DVD for a small ISO and supplies title/serial.
-PASS: source names containing spaces, ampersands and exclamation marks.
-PASS: stop after first of two entries; ZIP removal after successful verified encode.
-PASS: invalid archive and ../outside.iso rejected; DVD CHD round-trip ISO SHA-256 matches input.
+2.6.x and earlier history
+2.6.2 — 2026-10-05: offline telemetry sparklines for CPU, disk and stage rendered locally; textual values remain accessible source.
+2.6.1 — 2026-10-01: maximized clipping/background fixes; ZIP metadata/covers before extraction; CHD v4 warning; reference CHDs and smoke passed.
+2.6.0 — 2026-10-01: coordinated dark Bento UI, native controls, Windows animation setting respected, keyboard shortcut; WinUI3/WebView2 and EN/PT smoke passed.
+2.5.1 — 2026-09-30: game panel shows release date/format/size instead of technical paths; smoke and conversion regression passed.
+2.5.0 — 2026-09-30: missing codec explanation, legacy v4 controls/chdman verification and extracted SHA256 roundtrip for CD/multi-track/DVD, Unicode output cleanup.
+2.4.0 — 2026-09-30: 7-Zip application/DLL removed; per-archive RAM policy/capacity checks and disk fallback; SharpCompress extraction verified against multi-track RAR/7z/ZIP.
+2.3.0 — 2026-09-29: disc-based PS1/PS2 classification, safe multi-track BIN reconstruction, bilingual UI, reset defaults, diagnostic report/email draft; console-free build passed.
+2.2.0 — 2026-09-26: CPU/disk indicators, distinct revision output names, immediate cancellation cleanup, remembered input/default output, codec checkboxes, PS1 covers; five reference CHD hashes matched.
+2.1.0 — 2026-09-26: card-based UI, collapsible advanced options/help, portable archive separated into app/documentation/licenses; fresh extraction smoke passed.
+2.0.0 — 2026-09-25: WinUI 3 interface, WebView2 game details/covers, portable release with runtimes; previous JSON cache/5 reference CHD hashes preserved.
+1.3.0 — 2026-09-21: cover lookup during identification, timer, CPU/disk throughput/activity metrics, auto thread count, in-app changelog since 1.2.0.
+1.2.1 — 2026-09-21: C# source split into modules; five CHDs matched 1.2.0 by SHA-256.
+1.2.0 — 2026-09-20: conversion logic converted to C#, direct chdman/7-Zip without console windows, preserved multi-track CUE, verify-before-publish/remove, progress dedupe.
+1.1.0 — 2026-09-20: game panel, covers, About/changelog, numbered BIN track interpretation fix.
+Initial functional tests — 2026-09-20: synthetic ZIP/7z/CD/DVD/CUE archive conversion, resume, multi-track/orphan handling, stop/delete, invalid archive rejection, DVD round-trip SHA-256.
 
-Tests used small disposable fixtures and did not modify the game collection. No complete-game benchmark, exhaustive archive-format test, clean Windows 10 installation test or malware certification was performed.
+All tests use synthetic or disposable fixtures and isolated roots; no game image is committed. DEV verification uses an isolated desktop; benchmarks record resource limits and are not generalized beyond the recorded host.

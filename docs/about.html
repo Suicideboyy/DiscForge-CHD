@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About DiscForge CHD: project purpose, architecture, licenses, corresponding source and GitHub repository.">
+  <title>About — DiscForge CHD</title>
+  <link rel="icon" href="assets/discforge-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="DiscForge CHD home">
+        <img src="assets/discforge-logo.png" width="34" height="34" alt="">
+        <span>DiscForge CHD<small>Windows x64 · Version 2.8.0</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="breadcrumbs"><a href="index.html">Home</a> / About</p>
+    <section aria-labelledby="title">
+      <h1 id="title">About DiscForge CHD</h1>
+      <p class="lead">DiscForge CHD is a Windows desktop utility for converting PlayStation 1 and PlayStation 2 disc images to CHD with a careful, verification-first workflow and a native WinUI 3 interface.</p>
+    </section>
+
+    <section class="section" aria-labelledby="project-title">
+      <div class="grid cols-2">
+        <article class="card">
+          <h2 id="project-title">Project</h2>
+          <p>The application is written in C# 14 and .NET 10 with WinUI 3 / Windows App SDK and SharpCompress as its only archive extractor. It bundles reproducible MAME 0.289 <code>chdman</code> builds and a generic x64 CHD v4 wrapper, keeps original images protected, verifies outputs with <code>chdman verify</code> and promotes CHDs only after verification succeeds.</p>
+          <p>Identification is local and technical. Metadata and covers are strictly optional, online and requested on demand with attribution; no game catalog, bundled covers, persistent cover store or local SQLite database is used. Conversion works offline.</p>
+        </article>
+        <article class="card">
+          <h2>Repository and support</h2>
+          <ul class="list">
+            <li><a href="https://github.com/Suicideboyy/DiscForge-CHD">GitHub repository</a></li>
+            <li><a href="https://github.com/Suicideboyy/DiscForge-CHD/releases">Releases and previous versions</a></li>
+            <li><a href="https://github.com/Suicideboyy/DiscForge-CHD/issues">Issue tracker</a></li>
+            <li><a href="mailto:andrethiesen@live.com">andrethiesen@live.com</a></li>
+            <li><a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/README.md">README</a></li>
+            <li><a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/CONTRIBUTING.md">Contributing</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="licenses-title">
+      <div class="grid cols-2">
+        <article class="card">
+          <h2 id="licenses-title">Licenses and third-party notices</h2>
+          <p>DiscForge CHD includes components from Microsoft (.NET 10 runtime, Windows App SDK / WinUI 3, WebView2 SDK), SharpCompress, MAME/chdman and its third-party libraries. The interface uses native WinUI controls and does not require the WebView2 Runtime. License texts and notices are included in the portable package under <code>licenses/</code>.</p>
+          <p>Read <a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/THIRD-PARTY.md">THIRD-PARTY.md</a> for component provenance, license obligations and the verified compliance status for 2.8.0.</p>
+        </article>
+        <article class="card">
+          <h2>Corresponding source</h2>
+          <p>The corresponding source for the bundled CHD tools is distributed separately from the end-user portable ZIP as <code>DiscForge-CHD-2.8.0-corresponding-source.zip</code>. It contains the exact MAME <code>babdfe4</code> source archive, wrapper source and build scripts, chdman build scripts, license texts, notices, checksums and build instructions.</p>
+          <p>See the <a href="download.html">Download page</a> for the release assets and checksums.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="data-title">
+      <div class="card muted">
+        <h2 id="data-title">Privacy and bundled data</h2>
+        <p>DiscForge CHD does not bundle games, BIOS files, covers, game catalogs, user preferences or analysis data in its distribution. Online metadata and covers send only normalized serial, platform, region or sanitized title when explicitly enabled, and use a bounded memory-only session cache. Details and counts are never sent; paths, game bytes, hashes and credentials are never transmitted.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>DiscForge CHD 2.8.0 · Windows x64 portable</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="download.html">Download</a>
+        <a href="documentation.html">Documentation</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD">GitHub</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD/issues">Issues</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/THIRD-PARTY.md">Licenses</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

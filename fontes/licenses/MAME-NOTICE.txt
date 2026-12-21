@@ -1,0 +1,129 @@
+DiscForge CHD - MAME/CHD binary notice and corresponding-source information
+
+This file records provenance and license compliance for the bundled CHD
+binaries in DiscForge CHD 2.8.0. Complete license texts are included in the
+same directory (MAME-COPYING-* and MAME-*.txt). The complete corresponding
+source, reproducible build scripts and build instructions for these binaries
+are published separately in the release asset
+DiscForge-CHD-2.8.0-corresponding-source.zip, alongside the portable binary
+release. No MAME source files were modified.
+
+1. Integrated official-source chdman variants
+   Both are built from the official MAME repository
+   https://github.com/mamedev/mame at commit
+   babdfe4c79c631064c0fa7c25fec135add75ad85 (2026-12-19T15:29:39Z), source
+   archive
+   https://github.com/mamedev/mame/archive/babdfe4c79c631064c0fa7c25fec135add75ad85.tar.gz
+   (216,396,674 bytes; SHA-256
+   5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4).
+   MAME's generated version.cpp records the commit via NEW_GIT_VERSION;
+   BARE_BUILD_VERSION remains 0.289. Reproducible build scripts and full
+   flags/toolchain are in BuildTools/ChdMan/README.md, build.ps1 and
+   build-chdman.sh.
+
+1a. fontes/tools/chdman-amd-zen3.exe (embedded resource chdman-amd-zen3.exe)
+   - SHA-256: a0ad59cbd71828af97172c0779a37a15166f80e0a8d5c0bb1b7d33be93786122
+   - Size: 3,136,512 bytes
+   - Reports: "chdman - MAME Compressed Hunks of Data (CHD) manager 0.289 (babdfe4c79c631064c0fa7c25fec135add75ad85)"
+   - Flags: MAME official TOOLS=1 EMULATOR=0 OPTIMIZE=3 LTO=1 STRIP_SYMBOLS=1,
+     ARCHOPTS="-march=znver3 -mtune=znver3", static/lto build, stripped.
+   - Selection: only when AMD AuthenticAMD Zen 3 family/model, all required
+     znver3 instructions and OS XSAVE/AVX/AVX2 state are verified; fallback to
+     generic on doubt or startup failure.
+
+1b. fontes/tools/chdman-x64.exe (embedded resource chdman-x64.exe)
+   - SHA-256: 284a40208b1f46f5b25d963d5119bb051848baa803aa95fc678e9ec5d2b4dc54
+   - Size: 2,845,184 bytes
+   - Reports: "chdman - MAME Compressed Hunks of Data (CHD) manager 0.289 (babdfe4c79c631064c0fa7c25fec135add75ad85)"
+   - Flags: same official MAME options with ARCHOPTS="-march=x86-64 -mtune=generic".
+   - Selection: safe fallback for Intel, incompatible or unknown AMD, missing
+     capabilities, non-x64 or optimized startup failure.
+
+The old undocumented custom fontes/tools/chdman.exe (SHA-256
+925009c3d5241ab09be9bd270da5cfe330cc91126ab94110a6cc05c6af9abfee, MAME 0.289
+"unknown", compiled 2026-09-14) was replaced and removed from the distribution
+in P0.4.2; no redundant old copy remains in fontes/tools or embedded resources.
+Its historical provenance was incomplete and it is not part of the bundle.
+
+2. fontes/tools/chd-v4.exe (P0.5 generic x64 wrapper, embedded resource chd-v4.exe)
+   - SHA-256: 8e11a69929a8e833f632d1959b1aae1d2cfcc1d9c4c181473bfd7f2ede6458b0
+   - Size: 4,702,834 bytes
+   - Source in repository: BuildTools/ChdV4/main.cpp
+     (SPDX BSD-3-Clause; SHA-256 47de891fb3f413388f2a0f958071cb8f4cb5ad5e494e24e0375ac3376ddbf65a),
+     BuildTools/ChdV4/build.ps1 (profile x64), BuildTools/ChdV4/README.md.
+   - Built against official MAME commit babdfe4c79c631064c0fa7c25fec135add75ad85
+     source/archives with -std=c++20 -O3 -m64 -march=x86-64 -mtune=generic
+     -flto=auto -static -municode -DNDEBUG -DFLAC__NO_DLL -DWIN32 -DLSB_FIRST;
+     no source patches. Links MAME utilities/OSD, zlib, Zstandard, FLAC, Expat,
+     utf8proc and LZMA SDK; the combined binary is covered by the MAME GPL-2.0
+     corresponding source and the third-party notices in licenses/.
+   - Generic x64 compatibility: works on Windows x64 CPUs without Zen 3
+     restriction. The historical Zen 3 wrapper from MAME
+     a5da980efd1d1143934e322e547b6164edc867e8
+     (SHA-256 1aa6a1d48d4232a2e44911562d91096e672ee2c591093c0fe4cd45ed5175a0d7)
+     was retired from distribution in P0.5; its local benchmark copy is kept
+     only as an ignored maintainer artifact and is not distributed. The
+     chd-v4-amd-zen3.exe candidate
+     (SHA-256 25c7311fc70f6e38b319b078daaac7840227687a97e7c174d0a21c55e5e597a0)
+     was not integrated because 5-run local benchmarks showed no relevant
+     wall-time benefit and generic is 331,717 bytes smaller.
+   - Relevant legal texts included here: MAME-COPYING-babdfe4.txt,
+     MAME-COPYING-a5da980.txt (historical reference), and MAME-*.txt texts
+     alongside this notice.
+
+3. Redistribution and corresponding-source compliance (verified)
+   - MAME as a whole is GPL-2.0; individual files may carry less restrictive
+     licenses noted in their headers. The wrapper source declares BSD-3-Clause
+     while linking MAME libraries, so the corresponding source and notices
+     cover both the MAME binaries and the combined wrapper.
+   - The exact upstream MAME source archive, wrapper source, reproducible
+     chdman/wrapper build scripts, flags, toolchain information, license
+     texts, notices and checksums are distributed in the separate release
+     asset DiscForge-CHD-2.8.0-corresponding-source.zip. It is published
+     together with the binary release and is not placed inside the portable
+     application ZIP.
+   - The portable package automatically includes all license texts and notices
+     under licenses/ and the third-party documentation. No game catalog or
+     cover images are bundled; online metadata/covers are requested on demand
+     with attribution and respect provider terms.
+   - Compliance is verified against concrete requirements: matching binary
+     and source hashes, no undocumented patches, build scripts present,
+     license/notice texts present in package and corresponding-source asset,
+     and corresponding source available with the distribution. Previously
+     verified components require no new audit while version, license and
+     distribution remain unchanged; component updates require incremental
+     review of the changed materials.
+
+4. Historical integration record (bundled; local validation copies outside package)
+   - Integrated binaries were the P0.4.1 candidates copied to fontes/tools:
+     chdman-amd-zen3.exe (SHA-256 a0ad59cb...) and chdman-x64.exe
+     (SHA-256 284a4020...); the generic x64 chd-v4.exe
+     (SHA-256 8e11a699...) is embedded and pinned; candidate/old copies are
+     ignored local build artifacts and are not included in the portable
+     distribution.
+   - Toolchain: isolated MSYS2 UCRT64 base 20261216, GCC 16.2.0-7
+     (x86_64-w64-mingw32), binutils 2.47-5, make 4.4.1-3, Python 3.14.11-1.
+   - Legal text for this commit: MAME-COPYING-babdfe4.txt (SHA-256
+     8a103e3ed5855346a1c52dbc6efd1d30bc801a2dfe4f7ab1e1f2d417c43ee440).
+   - External component manifest: fontes/licenses/COMPONENTS.json.
+   - CycloneDX SBOM: fontes/licenses/SBOM.json.
+   - Maintainer-local source bundle (ignored by Git) supplies the wrapper
+     source/build scripts, official MAME babdfe4 source archive, license
+     texts, checksums and provenance instructions used to generate the
+     published corresponding-source asset.
+   - P1.6/P2.0 provenance checks verified binary hashes/sizes, source archive
+     and key file hashes (src/tools/chdman.cpp, scripts/src/tools.lua,
+     makefile, COPYING), build scripts/flags, wrapper provenance and absence
+     of the obsolete chdman.exe. These checks remain valid for 2.8.0 because
+     versions, licenses and distribution model are unchanged; P2.1 verifies
+     that the required materials are packaged and published with the release.
+
+Portuguese summary:
+   A versão 2.8.0 inclui os textos de licença e avisos em licenses/ e publica
+   separadamente o pacote DiscForge-CHD-2.8.0-corresponding-source.zip com o
+   arquivo-fonte exato do MAME babdfe4, fontes/scripts de compilação do wrapper
+   e do chdman, licenças, avisos, checksums e instruções. Componentes já
+   verificados não exigem nova auditoria enquanto versão, licença e forma de
+   distribuição permanecerem inalteradas; atualizações exigem apenas revisão
+   incremental. Metadados/capas online são consultados sob demanda com
+   atribuição, sem catálogo ou capas incluídas no pacote ou nas páginas.

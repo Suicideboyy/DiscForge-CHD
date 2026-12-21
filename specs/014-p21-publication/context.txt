@@ -1,0 +1,1 @@
+P2.1 concluída: política de conformidade objetiva no AGENTS.md, COMPONENTS/SBOM/docs cleared com licenças e código-fonte correspondente verificados, pacote automático validado, 245/245 testes, revisão adversarial P0=P1=P2=P3=0, release v2.8.0 publicada com 5 ativos, Pages master/docs ao vivo, produção 2.8.0 instalada preservando 2.7.0/dados/DEV.

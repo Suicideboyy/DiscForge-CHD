@@ -10,6 +10,13 @@ try
         UseShellExecute = false,
         WorkingDirectory = AppContext.BaseDirectory
     };
+    // A DEV installation under versions/DEV keeps its profile and caches separate from production.
+    string baseDirectory = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+    string devRoot = Path.GetFullPath(Path.Combine(baseDirectory, "..", ".."));
+    if (string.Equals(Path.GetFileName(devRoot), "DEV", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(Path.GetFileName(Path.GetDirectoryName(devRoot)), "versions", StringComparison.OrdinalIgnoreCase)
+        && (!start.Environment.TryGetValue("CHDOPT_DATA_ROOT", out string configured) || string.IsNullOrWhiteSpace(configured)))
+        start.Environment["CHDOPT_DATA_ROOT"] = Path.Combine(devRoot, "data");
     foreach (string argument in args)
         start.ArgumentList.Add(argument);
 

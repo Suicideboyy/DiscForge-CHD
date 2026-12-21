@@ -1,0 +1,1 @@
+P1.7 auditoria integral M01-M15: indice com sentinelas de volumes/tracks, escopo de remocao, I/O redundante, logs idle, cache, Engine concorrente/pausa idempotente, validacao de perfis por midia, staging/links, UI assincrona/event-driven, metadados/capas/telemetria; matriz p17, specs 011, testes 233, gate >=49 preservando 44, sem commit/versao.

@@ -1,0 +1,33 @@
+# Matriz de Compatibilidade CHD (DiscForge CHD 2.8.0)
+
+Esta matriz separa **evidência realmente testada localmente** de **suporte documentado** e **compatibilidade desconhecida/parcial**. `chdman verify` comprova somente a integridade do contêiner/dados CHD; **não** é validação de execução em emulador.
+
+## Categorias de evidência
+- **Testado localmente (ferramentas CHD)**: gerado e conferido nesta máquina com `chdman` MAME 0.289 (AMD Zen 3 / x64 genérico) e wrapper `chd-v4`: conversão real, `verify`, metadados `info`, ida e volta `extractcd`/`extractdvd`, hashes, integridade, cancelamento/retomada (suíte P10/P11/P12/P13).
+- **Documentado (fonte/documentação oficial)**: comportamento descrito por MAME/chdman, PCSX2/libchdr, DuckStation/libchdr ou RetroArch/libchdr. Não executado nesta fase.
+- **Desconhecido/parcial**: depende de opções de compilação do emulador, versões antigas, firmware ou combinações manuais não testadas.
+
+## Matriz
+
+| Perfil | Plataforma / mídia / comando | Versão CHD, codecs, hunk | Evidência local (chdman 0.289) | DuckStation 0.1.13207 | PCSX2 2.9.226 | RetroArch / libchdr | Leitores legados/antigos |
+|---|---|---|---|---|---|---|---|
+| PS1: Performance | PS1 CD `createcd` | v5 `cdzs`, 19584 B | **Testado localmente**: conversão/verify/metadados/extração de perfil CD; codec `cdzs`; sem execução em emulador | **Documentado**: lê CHD MAME via libchdr; fonte inclui Zstandard CD (`cdzs`) | n/a (emulador apenas PS2) | **Documentado**: núcleos PS1 leem CHD via libchdr; compilação precisa de Zstandard (`HAVE_RZSTD`) | **Desconhecido/parcial**: leitores/chdman antigos sem Zstd falham |
+| PS1: Smallest size | PS1 CD `createcd` | v5 `cdlz,cdzs,cdzl,cdfl`, 19584 B | **Testado localmente**: conversão/verify/extração de perfil CD com 4 codecs; preservação multifaixa/áudio; codificação mais lenta, depende do conteúdo | **Documentado**: fonte libchdr inclui `cdlz`, `cdzs`, `cdzl`, `cdfl` | n/a | **Documentado**: suporte libchdr depende de opções zstd/lzma/flac | **Desconhecido/parcial**: leitores/firmware antigos podem não conhecer codecs v5 |
+| PS2: Performance | PS2 CD `createcd`; PS2 DVD `createdvd` | v5 CD `cdzs` 19584 B; DVD `zstd` 4096 B | **Testado localmente**: conversão/verify/extração dos perfis CD e DVD e detecção de mídia; integridade do fixture DVD | n/a (emulador apenas PS1) | **Documentado**: libchdr embarcado do PCSX2 inclui `zstd`, `cdzs` e leitor DVD CHD (`createdvd` suportado pela documentação CHD/libchdr) | **Documentado**: RetroArch/libchdr suporta CHD v5 e `createdvd` (changelog); Zstd exige `HAVE_RZSTD` | **Desconhecido/parcial**: Zstd não suportado por software antigo; documentação MAME alerta versões antigas |
+| PS2: Smallest size | PS2 CD `createcd`; PS2 DVD `createdvd` | v5 CD `cdlz,cdzs,cdzl,cdfl` 19584 B; DVD `lzma,zstd,zlib,flac` 4096 B | **Testado localmente**: conversão/verify/extração CD/DVD com 4 codecs; benchmark tamanho/velocidade dependente de conteúdo com integridade | n/a | **Documentado**: fonte libchdr do PCSX2 lista todos os codecs v5 (`lzma`, `zstd`, `zlib`, `huff`, `flac` e variantes CD) | **Documentado**: libchdr suporta codecs v5 com compilação LZMA/FLAC/Zstd; huff é nativo | **Desconhecido/parcial**: ferramentas legadas podem rejeitar codecs novos |
+| Legacy: CHD v4 | CD/DVD via `createcd`/`createdvd` + wrapper `chd-v4` integrado | v4 DEFLATE/zlib; CD hunk 9792 B, DVD 2048 B | **Testado localmente**: conversão real CD/DVD pelo wrapper, `chdman verify`, metadados/extração; versão v4 conferida | **Documentado**: libchdr do DuckStation lê CHD v1–v5 (imagens CD) | **Documentado**: PCSX2 usa leitor CHD libchdr compatível com contêiner v4 | **Documentado**: RetroArch/libchdr lê CHD v1–v5 | **Documentado/depende do aparelho**: destinado a software antigo; compatibilidade de firmware antigo específico permanece **desconhecida/parcial** sem o hardware |
+| Manual | Plataforma/mídia/versão v5 ou v4/codecs/hunk escolhidos | v5 (CD: `cdlz/cdzs/cdzl/cdfl`; DVD: `lzma/zstd/zlib/flac/huff`), hunks válidos; v4 fixo do wrapper | **Testado localmente**: conversões reais manuais v5/v4, regras de validação/rejeição, testes de codec/hunk personalizados | **Documentado**: codecs CD v5 suportados conforme compilação libchdr | **Documentado**: matriz de codecs/hunk acima; leitor CD/DVD conforme acima | **Documentado**: depende de codecs/compilação | **Desconhecido/parcial**: combinações arbitrárias ficam a critério de compatibilidade do usuário |
+
+## Observações e limitações
+- **Local checks** use synthetic/homebrew-style fixtures only; no commercial game or BIOS was downloaded. Installed emulator binaries (DuckStation 0.1.13207 and PCSX2 2.9.226) were identified read-only, but **emulator runtime was not executed** because no authorized bootable homebrew/BIOS was available. Emulator rows are therefore **Documented**, not runtime-tested.
+- A documentação MAME chdman 0.289 informa que Zstandard oferece boa velocidade/compressão, mas **software antigo pode não suportar CHD com Zstandard**. Perfis com `cdzs`/`zstd` visam emuladores modernos baseados em libchdr; Legacy CHD v4 visa leitores antigos. Os hunks padrão coincidem com o chdman (8 setores CD = 19.584 B; 2 setores DVD = 4.096 B).
+- CDs de áudio/multifaixa preservam faixas via metadados `CHT2`; codecs FLAC de CD visam áudio, LZMA prioriza tamanho com maior custo de CPU e Zstandard equilibra velocidade/tamanho.
+- Nenhum codec, hunk ou binário CHDman foi alterado nesta validação de compatibilidade.
+- Perfis personalizados reutilizam os mesmos codecs/hunks/versões validados do modo Manual; a compatibilidade de uma combinação personalizada continua sendo escolha do usuário. As configurações de desempenho (threads/memória de extração) e o salvamento opcional de capa não alteram formato, codecs ou hunks do CHD; arquivos de capa salvos são imagens independentes e não fazem parte da compatibilidade CHD nem de uma alegação de validação em emulador.
+
+## Referências oficiais consultadas
+- Documentação MAME 0.289 chdman: https://docs.mamedev.org/tools/chdman.html (comandos, codecs, hunks padrão, alerta Zstandard).
+- Fonte libchdr do PCSX2: https://github.com/PCSX2/pcsx2/blob/master/3rdparty/libchdr/src/libchdr_chd.c e `pcsx2/CDVD/ChdFileReader.h`.
+- Libchdr do DuckStation: https://github.com/stenzek/duckstation/tree/master/dep/libchdr (fonte inclui codecs zlib, LZMA, FLAC, Zstandard e CD).
+- Libchdr do RetroArch: https://github.com/libretro/RetroArch/blob/master/libretro-common/formats/libchdr/libchdr_chd.c e guia de imagens de disco: https://docs.libretro.com/guides/disc-images/.
+- Referência libchdr: https://github.com/rtissera/libchdr (leitura CHD v1–v5, Zstandard, CD/DVD; AVHuff não suportado—não usado em PS1/PS2).

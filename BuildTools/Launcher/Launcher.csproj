@@ -6,7 +6,6 @@
     <SelfContained>true</SelfContained>
     <AssemblyName>DiscForge.Launcher</AssemblyName>
     <ApplicationIcon>../../fontes/Assets/discforge.ico</ApplicationIcon>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>

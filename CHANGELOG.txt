@@ -1,3 +1,15 @@
+2.8.0 — 20/12/2026
+- Redesigned and responsive user interface with a modern dark violet theme, adaptive layout, accessible controls and native WinUI 3 telemetry charts.
+- Preset and custom conversion profiles in one scrollable menu, with effective settings always visible, a single Save profile dialog and validated profile parameters.
+- Optimized CHDman builds for AMD Zen 3 and generic x64 with intelligent CPU selection, startup validation and safe fallback.
+- Improved conversion pipeline and queue management with controlled pre-extraction, pause after current, cooperative Stop Now, atomic promotion and cleanup.
+- Enhanced archive extraction and memory management with SharpCompress-only extraction, dictionary limits, free-space checks and disk-backed temporary workspaces.
+- Incremental file analysis and reduced disk activity through a compact, atomic technical analysis index that reuses unchanged files and stays idle after tasks finish.
+- Online game identification and metadata with automatic on-demand lookup, attribution, bounded session cache and offline operation.
+- Enhanced game cover viewer and cover export with a 200% enlarged scrollable view, multi-column details and optional atomic cover saving beside the CHD.
+- Real-time progress, activity log and system telemetry with complete-cycle and queue progress, ETA and speed, event-driven log filters and localized stage tags.
+- Improved stability, compatibility and usability across archive formats, Unicode/long paths, multi-track images, preferences migration and English/Brazilian Portuguese localization.
+
 2.7.0 — 2026-10-05
 - Fluent shell: sidebar navigation replaces the tabs, with a compact title bar and a Mica backdrop.
 - Conversion page reorganized as a responsive Bento: input, CPU and disk tiles, game card and performance chart.
@@ -22,7 +34,7 @@
 
 2.5.0 — 2026-09-30
 - Missing codec selections are explained before conversion.
-- Libretro thumbnail fallback for missing PS1 covers.
+- Historical 2.5.0: Libretro thumbnail fallback for missing PS1 covers (removed in P1.2; superseded by PSX Data Center/xlenore serial covers).
 - Compatibility with older devices: CHD v4 with fixed zlib and media-specific hunks.
 
 2.4.0 — 2026-09-30
