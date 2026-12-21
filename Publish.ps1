@@ -132,12 +132,10 @@ if (Git diff --cached --name-only) { Git commit -m "DiscForge CHD $tag" }
 $sources = Join-Path $folder ('DiscForge-CHD-' + $version + '-source.zip')
 Git archive --format=zip --output $sources HEAD
 $manifestName = 'DiscForge-CHD-' + $version + '-manifest.txt'
-Write-Checksums -Folder $folder -Version $version -Names @(
-    'DiscForge-CHD-' + $version + '-win-x64.zip',
-    'DiscForge-CHD-' + $version + '-source.zip',
-    'DiscForge-CHD-' + $version + '-corresponding-source.zip',
-    $manifestName
-)
+$packageName = 'DiscForge-CHD-' + $version + '-win-x64.zip'
+$sourceName = 'DiscForge-CHD-' + $version + '-source.zip'
+$correspondingName = 'DiscForge-CHD-' + $version + '-corresponding-source.zip'
+Write-Checksums -Folder $folder -Version $version -Names @($packageName, $sourceName, $correspondingName, $manifestName)
 & python -B (Join-Path $PSScriptRoot 'BuildTools\Tests\verify_compliance.py') release --repo-root $PSScriptRoot --folder $folder --version $version
 if ($LASTEXITCODE -ne 0) {
     throw 'Stable publication blocked: release asset compliance verification failed.'
