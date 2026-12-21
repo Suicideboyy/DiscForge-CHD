@@ -155,7 +155,8 @@ def staging_acl_and_recovery(ctx):
             raise AssertionError(f"workspace DACL not protected: sddl={sddl[:200]}")
         if "S-1-1-0" in sddl or "S-1-5-32-545" in sddl or "S-1-5-11" in sddl:
             raise AssertionError(f"workspace DACL exposes broad principals: {sddl}")
-        if not (";SY)" in sddl or "S-1-5-18" in sddl) or "S-1-5-21-" not in sddl:
+        current_user = ("S-1-5-21-" in sddl) or (";LA)" in sddl)  # LA = built-in local Administrator account
+        if not (";SY)" in sddl or "S-1-5-18" in sddl) or not current_user:
             raise AssertionError(f"workspace DACL lacks SYSTEM/current-user SID: {sddl}")
     finally:
         _kill_process(p1)
