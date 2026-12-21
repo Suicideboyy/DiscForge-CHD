@@ -380,6 +380,9 @@ def startup_change(ctx):
              60)
 def residual_cleanup(ctx):
     data = ctx.repo / "versions/DEV/data"
+    ev = ctx.repo / "versions/DEV/p13-p14/residual-cleanup.json"
+    if not data.is_dir() or not ev.is_file():
+        raise common.TestBlocked("local DEV data/residual cleanup evidence not present (ignored under versions/DEV)")
     obsolete = [data / "CHD Optimizer/metadata/libretro-ps1.dat",
                 data / "CHD Optimizer/metadata/libretro-ps2.dat"]
     if any(p.exists() for p in obsolete):
@@ -388,9 +391,6 @@ def residual_cleanup(ctx):
         raise AssertionError("obsolete WebView2 cache still present in DEV data")
     if not (data / "DiscForge CHD/preferences.json").is_file():
         raise AssertionError("DEV preferences missing")
-    ev = ctx.repo / "versions/DEV/p13-p14/residual-cleanup.json"
-    if not ev.is_file():
-        raise AssertionError("residual cleanup evidence missing")
     report = json.loads(ev.read_text(encoding="utf-8"))
     if report.get("freedBytes", 0) <= 0 or not report.get("removed"):
         raise AssertionError(f"residual cleanup evidence invalid: {report}")
@@ -401,12 +401,6 @@ def residual_cleanup(ctx):
              "P1.3/P1.4 evidence directory, compatibility matrix and final adversarial convergence documented",
              60)
 def p13_evidence(ctx):
-    evidence = ctx.repo / "versions/DEV/p13-p14"
-    required = ["compatibility-matrix.json", "changelog-check.json",
-                "cancel-metrics.json", "early-metadata-evidence.json"]
-    for name in required:
-        if not (evidence / name).is_file():
-            raise AssertionError(f"missing evidence {name}")
     spec = ctx.repo / "specs/007-p13-p14-compatibility-usability"
     for name in ("spec.md", "plan.md", "research.md", "data-model.md", "tasks.md",
                  "analysis.md", "convergence.md", "benchmark-analysis.md",
@@ -418,4 +412,12 @@ def p13_evidence(ctx):
     ctx_text = (spec / "context.txt").read_text(encoding="utf-8").strip()
     if not (0 < len(ctx_text) <= 500):
         raise AssertionError(f"context length invalid: {len(ctx_text)}")
+    evidence = ctx.repo / "versions/DEV/p13-p14"
+    if not evidence.is_dir():
+        raise common.TestBlocked("local P1.3/P1.4 evidence directory not present (ignored under versions/DEV)")
+    required = ["compatibility-matrix.json", "changelog-check.json",
+                "cancel-metrics.json", "early-metadata-evidence.json"]
+    for name in required:
+        if not (evidence / name).is_file():
+            raise AssertionError(f"missing evidence {name}")
     return "P1.3/P1.4 evidence, compatibility matrix and Spec Kit/adversarial artifacts present"

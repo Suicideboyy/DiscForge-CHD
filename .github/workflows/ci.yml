@@ -60,6 +60,7 @@ jobs:
           --categories unit,integration,security,integrity,compatibility,conversion,cpu-selection,unicode-staging,packaging
           --report versions/DEV/ci-test-report.json
       - name: Upload validation reports
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ci-validation-reports

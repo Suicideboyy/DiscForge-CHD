@@ -190,7 +190,21 @@ def docs_evidence(ctx):
     comp = json.loads((ctx.repo / "fontes/licenses/COMPONENTS.json").read_text(encoding="utf-8"))
     if comp.get("complianceStatus") != "cleared":
         raise AssertionError("compliance status is not objectively cleared")
+    spec = ctx.repo / "specs/009-p161-profiles-layout-identification"
+    for name in ("spec.md", "plan.md", "research.md", "data-model.md", "tasks.md",
+                 "analysis.md", "convergence.md", "quickstart.md", "review-round1.md",
+                 "review-round2.md", "checklists/requirements.md", "context.txt"):
+        if not (spec / name).is_file():
+            raise AssertionError(f"missing spec artifact {name}")
+    ctx_text = (spec / "context.txt").read_text(encoding="utf-8").strip()
+    if not (0 < len(ctx_text) <= 500):
+        raise AssertionError(f"context length invalid: {len(ctx_text)}")
+    conv = (spec / "convergence.md").read_text(encoding="utf-8")
+    if not all(t in conv for t in ("P0=0", "P1=0", "P2=0", "P3=0", "CONVERGED")):
+        raise AssertionError("adversarial convergence not documented")
     evidence = ctx.repo / "versions/DEV/p161"
+    if not evidence.is_dir():
+        raise common.TestBlocked("local P1.6.1 evidence directory not present (ignored under versions/DEV)")
     for name in ("mame-license-audit.json", "cover-source-terms.json", "docs-check.json",
                  "changelog-check.json", "ui-evidence.json", "evidence-manifest.json"):
         if not (evidence / name).is_file():
@@ -209,16 +223,4 @@ def docs_evidence(ctx):
     if cl.get("passed") is not True or len(cl.get("entries", {})) != 2 \
             or any(v.get("topicCount") != 10 for v in cl["entries"].values()):
         raise AssertionError(f"changelog evidence invalid: {cl}")
-    spec = ctx.repo / "specs/009-p161-profiles-layout-identification"
-    for name in ("spec.md", "plan.md", "research.md", "data-model.md", "tasks.md",
-                 "analysis.md", "convergence.md", "quickstart.md", "review-round1.md",
-                 "review-round2.md", "checklists/requirements.md", "context.txt"):
-        if not (spec / name).is_file():
-            raise AssertionError(f"missing spec artifact {name}")
-    ctx_text = (spec / "context.txt").read_text(encoding="utf-8").strip()
-    if not (0 < len(ctx_text) <= 500):
-        raise AssertionError(f"context length invalid: {len(ctx_text)}")
-    conv = (spec / "convergence.md").read_text(encoding="utf-8")
-    if not all(t in conv for t in ("P0=0", "P1=0", "P2=0", "P3=0", "CONVERGED")):
-        raise AssertionError("adversarial convergence not documented")
     return "P1.6.1 docs/changelog/evidence/Spec Kit/adversarial convergence present; objective compliance cleared"

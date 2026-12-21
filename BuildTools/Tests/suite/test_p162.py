@@ -243,8 +243,10 @@ def gate_coverage(ctx):
                    "p15_ui_smoke_evidence", "p16_changelog_evidence"):
         if marker not in text:
             raise AssertionError(f"gate investigation missing marker {marker}")
-    historical = json.loads((ctx.repo / "versions/DEV/p15-p16/dev-gate-report.json")
-                            .read_text(encoding="utf-8"))
+    historical_path = ctx.repo / "versions/DEV/p15-p16/dev-gate-report.json"
+    if not historical_path.is_file():
+        raise common.TestBlocked("local historical P1.5/P1.6 gate report not present (ignored under versions/DEV)")
+    historical = json.loads(historical_path.read_text(encoding="utf-8"))
     if len(historical.get("checks", {})) != 37:
         raise AssertionError(f"historical gate check count changed: {len(historical.get('checks', {}))}")
     return "37 historical checks preserved; 7 consolidated checks restored + P1.6.2 evidence checks added"
@@ -271,15 +273,6 @@ def docs_evidence(ctx):
     comp = json.loads((ctx.repo / "fontes/licenses/COMPONENTS.json").read_text(encoding="utf-8"))
     if comp.get("complianceStatus") != "cleared":
         raise AssertionError("compliance status is not objectively cleared")
-    evidence = ctx.repo / "versions/DEV/p162"
-    for name in ("docs-check.json", "changelog-check.json", "evidence-manifest.json",
-                 "real-validation.json", "ui-evidence.json", "gate-coverage.json"):
-        if not (evidence / name).is_file():
-            raise AssertionError(f"missing P1.6.2 evidence {name}")
-    cl = json.loads((evidence / "changelog-check.json").read_text(encoding="utf-8"))
-    if cl.get("passed") is not True or len(cl.get("entries", {})) != 2 \
-            or any(v.get("topicCount") != 10 for v in cl["entries"].values()):
-        raise AssertionError(f"changelog evidence invalid: {cl}")
     spec = ctx.repo / "specs/010-p162-idle-index-auto-lookup"
     for name in ("spec.md", "plan.md", "research.md", "data-model.md", "tasks.md",
                  "analysis.md", "convergence.md", "quickstart.md", "review-round1.md",
@@ -292,4 +285,15 @@ def docs_evidence(ctx):
     conv = (spec / "convergence.md").read_text(encoding="utf-8")
     if not all(t in conv for t in ("P0=0", "P1=0", "P2=0", "P3=0", "CONVERGED")):
         raise AssertionError("adversarial convergence not documented")
+    evidence = ctx.repo / "versions/DEV/p162"
+    if not evidence.is_dir():
+        raise common.TestBlocked("local P1.6.2 evidence directory not present (ignored under versions/DEV)")
+    for name in ("docs-check.json", "changelog-check.json", "evidence-manifest.json",
+                 "real-validation.json", "ui-evidence.json", "gate-coverage.json"):
+        if not (evidence / name).is_file():
+            raise AssertionError(f"missing P1.6.2 evidence {name}")
+    cl = json.loads((evidence / "changelog-check.json").read_text(encoding="utf-8"))
+    if cl.get("passed") is not True or len(cl.get("entries", {})) != 2 \
+            or any(v.get("topicCount") != 10 for v in cl["entries"].values()):
+        raise AssertionError(f"changelog evidence invalid: {cl}")
     return "P1.6.2 docs/changelog/evidence/Spec Kit/adversarial convergence present; objective compliance cleared"

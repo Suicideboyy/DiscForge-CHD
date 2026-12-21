@@ -158,7 +158,7 @@ def representative_bench(ctx):
     if not report.is_file():
         report = ctx.repo / "versions/DEV/p101/profile-benchmarks-representative.json"
     if not report.is_file():
-        raise AssertionError("local representative benchmark artifact not present")
+        raise common.TestBlocked("local historical representative benchmark artifact not present (ignored under versions/DEV)")
     data = json.loads(report.read_text(encoding="utf-8"))
     env = data.get("environment", {})
     size_mb = env.get("fixture_size_mb", 0)

@@ -216,8 +216,9 @@ def main() -> int:
             rows.append(row)
             if row["status"] == "FAIL":
                 any_fail = True
+            message = (row.get("error") or row.get("detail") or "").replace("\r", " ").replace("\n", " | ")
             print(f"{row['status']:8} {t.category:16} {t.id:52} {row['duration_seconds']:7.2f}s  "
-                  f"{(row.get('detail') or row.get('error') or '')[:140]}")
+                  f"{message[:400]}")
     finally:
         pass
 

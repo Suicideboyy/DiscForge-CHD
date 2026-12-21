@@ -718,8 +718,8 @@ static class P13Tests
         string dir = WorkDir(outputPath, "p13-queue-cancel");
         string input = Path.Combine(dir, "input"), output = Path.Combine(dir, "output");
         Directory.CreateDirectory(input); Directory.CreateDirectory(output);
-        for (int i = 0; i < 80; i++)
-            File.WriteAllBytes(Path.Combine(input, $"fake-{i:D3}.chd"), new byte[64]);
+        for (int i = 0; i < 2000; i++)
+            File.WriteAllBytes(Path.Combine(input, $"fake-{i:D4}.chd"), new byte[64]);
         using var cts = new CancellationTokenSource();
         var watch = Stopwatch.StartNew();
         Task<bool> task = Task.Run(() =>
@@ -731,7 +731,7 @@ static class P13Tests
             }
             catch (OperationCanceledException) { return true; }
         });
-        Thread.Sleep(60);
+        Thread.Sleep(10);
         long cancelStart = watch.ElapsedMilliseconds;
         cts.Cancel();
         Require(task.Wait(TimeSpan.FromSeconds(8)), "queue analysis did not stop after cancellation");
