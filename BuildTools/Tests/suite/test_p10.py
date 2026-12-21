@@ -546,8 +546,10 @@ def explicit_cue_queue(ctx):
         raise AssertionError(f"queue-files-test failed rc={cp.returncode} {cp.stderr[-300:]}")
     data = json.loads(out_json.read_text(encoding="utf-8"))
     names = [i["name"] for i in data["items"]]
-    if names != ["ps1multi.cue"] or data["canonical"] != [str(cue)]:
-        raise AssertionError(f"explicit CUE+BIN not canonicalized: items={names} canonical={data['canonical']}")
+    canonical = data.get("canonical", [])
+    if (names != ["ps1multi.cue"] or len(canonical) != 1
+            or not os.path.samefile(cue, canonical[0])):
+        raise AssertionError(f"explicit CUE+BIN not canonicalized: items={names} canonical={canonical}")
     out_dir = work / "output"
     cp = ctx.run_app(["--run-queue-test", str(out_dir), "ps1-performance", str(cue), str(binp)], timeout=180)
     chds = sorted(out_dir.glob("*.chd")) if out_dir.is_dir() else []
