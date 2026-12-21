@@ -88,6 +88,42 @@ def _kill_process(proc: subprocess.Popen):
         pass
 
 
+def _sddl(path: Path) -> str:
+    """Read the DACL SDDL directly through Win32 (no PowerShell module dependency)."""
+    from ctypes import wintypes
+    advapi32 = ctypes.windll.advapi32
+    kernel32 = ctypes.windll.kernel32
+    advapi32.GetNamedSecurityInfoW.argtypes = [
+        wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+        ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+        ctypes.POINTER(ctypes.c_void_p)]
+    advapi32.GetNamedSecurityInfoW.restype = wintypes.DWORD
+    advapi32.ConvertSecurityDescriptorToStringSecurityDescriptorW.argtypes = [
+        ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD,
+        ctypes.POINTER(wintypes.LPWSTR), ctypes.POINTER(wintypes.DWORD)]
+    advapi32.ConvertSecurityDescriptorToStringSecurityDescriptorW.restype = wintypes.BOOL
+    kernel32.LocalFree.argtypes = [ctypes.c_void_p]
+    kernel32.LocalFree.restype = ctypes.c_void_p
+    descriptor = ctypes.c_void_p()
+    error = advapi32.GetNamedSecurityInfoW(str(path), 1, 0x00000004, None, None, None, None,
+                                           ctypes.byref(descriptor))
+    if error != 0:
+        raise OSError(f"GetNamedSecurityInfoW failed: {error}")
+    try:
+        text = wintypes.LPWSTR()
+        length = wintypes.DWORD()
+        if not advapi32.ConvertSecurityDescriptorToStringSecurityDescriptorW(
+                descriptor, 1, 0x00000004, ctypes.byref(text), ctypes.byref(length)):
+            raise OSError(f"ConvertSecurityDescriptorToStringSecurityDescriptorW failed: "
+                          f"{ctypes.GetLastError()}")
+        try:
+            return text.value or ""
+        finally:
+            kernel32.LocalFree(text)
+    finally:
+        kernel32.LocalFree(descriptor)
+
+
 @common.test("p05_security_staging_private_acl_fallback_and_orphan_recovery", "security", "Fallback ASCII staging workspace has private ACL and stale orphans recover", 120)
 def staging_acl_and_recovery(ctx):
     work = ctx.test_dir("p05_staging_acl")
@@ -113,19 +149,10 @@ def staging_acl_and_recovery(ctx):
             raise AssertionError(f"invalid workspace record {data}")
         if any(ord(c) > 127 for c in old_ws) or not Path(old_ws).is_dir():
             raise AssertionError(f"workspace path not ASCII/existing: {old_ws}")
-        # Check SDDL through Windows PowerShell Get-Acl (language neutral SIDs).
-        # GitHub Actions runs steps under pwsh, whose PSModulePath can break the
-        # Windows PowerShell 5.1 security module autoload if inherited.
-        ps_env = os.environ.copy()
-        ps_env.pop("PSModulePath", None)
-        ps = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive",
-                             "-ExecutionPolicy", "Bypass", "-Command",
-                             f"(Get-Acl -LiteralPath '{old_ws}').Sddl"],
-                            env=ps_env, capture_output=True, text=True, timeout=30)
-        sddl = (ps.stdout or "").strip()
-        if ps.returncode != 0 or "D:P" not in sddl:
-            raise AssertionError(f"workspace DACL not protected: sddl={sddl[:200]} "
-                                 f"rc={ps.returncode} stderr={(ps.stderr or '')[:300]}")
+        # Check DACL SDDL directly through Win32 (language-neutral SIDs).
+        sddl = _sddl(Path(old_ws))
+        if "D:P" not in sddl:
+            raise AssertionError(f"workspace DACL not protected: sddl={sddl[:200]}")
         if "S-1-1-0" in sddl or "S-1-5-32-545" in sddl or "S-1-5-11" in sddl:
             raise AssertionError(f"workspace DACL exposes broad principals: {sddl}")
         if not (";SY)" in sddl or "S-1-5-18" in sddl) or "S-1-5-21-" not in sddl:
