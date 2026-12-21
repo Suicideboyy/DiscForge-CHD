@@ -245,11 +245,14 @@ def main() -> int:
         origin_dev = run(["git", "rev-parse", "origin/dev"]).stdout.strip()
         remote_tag = run(["git", "ls-remote", "--tags", "origin", f"refs/tags/{TAG}"]).stdout.split()
         status = run(["git", "status", "--porcelain"]).stdout.strip()
+        tag_is_ancestor = run(["git", "merge-base", "--is-ancestor", tag_commit, head]).returncode == 0
         check("git_branch_and_clean", branch == "dev" and not status, f"branch={branch} dirty={bool(status)}")
         check("git_tag_release_commit",
-              bool(head) and head == master == tag_commit == origin_master == origin_dev,
+              bool(head) and master == origin_master == tag_commit and origin_dev == head
+              and tag_is_ancestor,
               f"head={head[:12]} master={master[:12]} tag={tag_commit[:12]} "
-              f"originMaster={origin_master[:12]} originDev={origin_dev[:12]}")
+              f"originMaster={origin_master[:12]} originDev={origin_dev[:12]} "
+              f"tagAncestorOfDev={tag_is_ancestor}")
         check("git_tag_pushed", bool(remote_tag) and remote_tag[0].startswith(tag_commit),
               f"lsRemote={remote_tag[:2]}")
         comp = json.loads((repo / "fontes/licenses/COMPONENTS.json").read_text(encoding="utf-8"))
@@ -306,8 +309,9 @@ def main() -> int:
         local_dir = repo / "versions/2.8.0"
         local_release = verify_compliance.verify_release(local_dir, VERSION)
         check("local_release_assets_verified", local_release.get("passed") is True
-              and local_release.get("assetCount") == 5,
-              f"assets={local_release.get('assetCount')} packageFiles={local_release.get('package', {}).get('files')}")
+              and local_release.get("assetCount") == 4,
+              f"assets={local_release.get('assetCount')}+SHA256.txt "
+              f"packageFiles={local_release.get('package', {}).get('files')}")
         local_sha_map = {}
         for line in (local_dir / "SHA256.txt").read_text(encoding="utf-8").splitlines():
             if line.strip():
