@@ -18,7 +18,7 @@ function Get-SourcePaths {
     $paths = @(
         'fontes', 'BuildTools', 'docs', 'design-system', 'specs', '.github', '.specify', '.opencode',
         'Directory.Build.props', 'Publish.ps1', 'dev-status.json', 'global.json', '.gitignore',
-        '.editorconfig', 'AGENTS.md', 'README.md', 'PUBLISHING.md', 'USER-GUIDE.txt', 'CHANGELOG.txt',
+        '.gitattributes', '.editorconfig', 'AGENTS.md', 'README.md', 'PUBLISHING.md', 'USER-GUIDE.txt', 'CHANGELOG.txt',
         'TESTS.txt', 'THIRD-PARTY.md', 'RELEASE.md', 'SOURCE.md', 'CONTRIBUTING.md'
     )
     return @($paths | Where-Object { Test-Path -LiteralPath $_ })

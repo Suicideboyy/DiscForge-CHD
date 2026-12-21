@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.sh text eol=lf
+fontes/licenses/*.txt -text
+fontes/licenses/*.json text eol=lf
+BuildTools/ChdV4/main.cpp text eol=crlf
+*.exe binary
+*.dll binary
+*.png binary
+*.ico binary
+*.7z binary
+*.zip binary
+*.gz binary
