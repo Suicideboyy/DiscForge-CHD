@@ -1,0 +1,1 @@
+P2.0 concluida: 2.8.0 estavel sem DEV e DEV 2.8.0 DEV; pacote limpo/manifesto/SHA/fontes correspondentes, docs EN e GitHub Pages validados; revisao P0=P1=P2=P3=0; suite 245/245 e gate 65/65 (55 preservados); sem commit/push/tag/release; bloqueios G8/MAME e capas abertos.

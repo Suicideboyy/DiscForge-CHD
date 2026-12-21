@@ -1,25 +1,98 @@
-DiscForge CHD 2.5.1 - Windows x64 - 2026-09-30
+DiscForge CHD 2.8.0 — Windows x64 — User Guide
 
-Version 2.5.1: extraction uses disk-backed temporary files. The RAM-drive option was removed because chdman requires seekable image files; direct in-process memory extraction is not supported. The game panel displays release date when available, current format and size rather than technical paths and lookup messages.
+DiscForge CHD converts PlayStation 1 (PS1) and PlayStation 2 (PS2) ISO, BIN/CUE and supported archive images to verified CHD files. It runs on Windows 10 version 2004 (build 19041) or newer, recommends Windows 11, and includes the .NET 10 runtime, Windows App SDK and bundled CHD tools. A separate .NET, Windows App SDK or WebView2 Runtime installation is not required. Conversion works without an internet connection.
 
-Select at least one CD codec, and one DVD codec for PS2 or automatic detection. The app explains missing selections before work starts. Compatibility with older devices creates CHD v4 with zlib and fixed hunks (CD 9792 bytes; DVD 2048 bytes); modern codec/hunk controls are disabled. Files can be larger and compatibility depends on device firmware. Missing PS1 cover images fall back to Libretro thumbnails.
+1. Install and first launch
 
-Extract the COMPLETE win-x64.zip archive and run DiscForge-CHD.exe at its root. Keep every folder from the archive together. Use the left navigation to move between Conversion, Settings and About; the pane collapses to icons when the window narrows. The ? buttons explain each option; advanced settings are initially collapsed. The title bar shows the application name and the About page shows the version and build date.
+Extract the COMPLETE DiscForge-CHD-2.8.0-win-x64.zip archive to an empty folder and run DiscForge-CHD.exe from its root. Keep the `app`, `documentation` and `licenses` folders together. The application maximizes on first launch. A fresh installation has empty origin and destination fields, standard settings, the six predefined profiles, no custom profiles, original-file deletion off and the bundled CHDman selected automatically.
 
-Requires Windows 10 2004 (19041) or newer. .NET 10 and Windows App SDK are included. The WebView2 Runtime is needed for covers but not for conversion: https://developer.microsoft.com/microsoft-edge/webview2/
+The portable package contains only the compiled application, required runtime files, documentation and licenses. It contains no source code, developer tools, tests, preferences, operation history, logs, analysis index, stored covers, personal paths or game data.
 
-Choose input, output, platform, hunk sizes, codecs and thread count. Select up to four distinct codecs per media type using checkboxes. CD: cdlz, cdzs, cdzl, cdfl. DVD: lzma, zstd, zlib, flac or huff. PS2 uses createcd for CD (default 2448-byte hunk) and createdvd for DVD (default 2048-byte hunk). There is no second encode. PS1 optimizes existing CHDs and keeps the original when smaller after verification. Thread count defaults to the machine's logical processor count.
+2. Interface and navigation
 
-SharpCompress is the only archive extractor. The 7-Zip application and DLL are no longer included; unsupported or corrupt archives fail safely. Corrupt, encrypted, linked or unsafe paths are rejected. The disc is inspected before checking existing outputs, so archives are extracted even on a resumed run. Multi-track CUE files are preserved; safely numbered BIN tracks without a CUE use a temporary reconstructed CUE. Sources are retained because pregaps and indexes may be unknown. Nested TAR formats are processed in two steps.
+Use the left/header navigation to switch between Conversion, Settings and About; the navigation collapses when the window narrows. The ? help buttons explain every option. The About page shows the active version, build date, active MAME/CHDman binary, selection reason and the in-app 2.8.0 changelog.
 
-Redump/PSX Data Center lookup works for CDs and DVDs. Output names use Game Name [SERIAL].chd. Without identification, ISO images up to 400 MiB are treated as CD and larger ones as DVD. PS2 covers are requested regardless of the media lookup result. Covers are cached and retried during a task; a cover failure does not stop conversion.
+The interface uses a cohesive vector icon set from Segoe Fluent Icons with Segoe MDL2 Assets fallback, consistent optical sizes, DPI-crisp square boxes, alignment and contrast. The DiscForge CHD logo and identity are preserved.
 
-The entry timer includes identification, extraction, encoding and verification. CPU and read/write throughput (MiB/s) represent DiscForge CHD and its launched tools. Unavailable counters show N/D; metrics refresh every second.
+3. Convert your images
 
-Delete original archives is disabled by default. Original volumes are removed only after all discs from that input were created in the current run and their CHDs verified. Existing outputs, standalone images and failed entries are not deleted. Stop finishes the current entry; closing while busy requests the same stop.
+1. Choose an origin folder or use Select files / Select folder / drag and drop. Selecting a folder or restoring a saved selection fills the queue quickly without full extraction or proportional online requests.
+2. Choose a destination folder. When the origin changes, the default destination becomes its `otimizados` subfolder.
+3. Choose a conversion profile and review the always-visible effective settings.
+4. Optionally adjust Settings > Performance and Settings > Metadata and covers.
+5. Select Start conversion. Use Pause after current to stop after the current entry finishes and verifies, Stop Now to cancel promptly and clean temporary files, or Open output to open the destination folder.
 
-Logs: input/temp/log.txt. Cache: %LOCALAPPDATA%/CHD Optimizer. Conversion does not use BAT or PowerShell; scripts are only for build and publication. Bundled chdman: MAME 0.289 (unknown), 2026-09-14, C++20/GCC 16.2/Zen 3. The in-app changelog lists features and fixes since the first C# version (1.2.0).
+The current-file progress bar represents the complete entry cycle (preparation, extraction, conversion, verification, promotion and cleanup) and never resets between stages. The queue bar integrates the current entry and reports finished, existing, failed and remaining entries. Unmeasurable stages use indeterminate progress instead of fictitious percentages. The processing panel shows the current stage, file/total, elapsed time, ETA when calculable and effective speed; pause, cancellation and cleanup clear stale speeds and estimates.
 
-Version 2.2 adds Stop Now, codec checkboxes and a Settings tab for selecting external chdman.exe. The input folder is remembered and changing it defaults the output to its otimizados subfolder. CPU and I/O indicators measure the application and its child tools. Distinct game revisions receive distinct output names. When a safe multi-track BIN set has no CUE, a temporary CUE is generated; because original pregaps and indexes cannot be recovered, the source archive is retained. PS1 covers come from xlenore/psx-covers.
+4. Conversion profiles
 
-Version 2.3 adds disc-based PS1/PS2 detection. Automatic mode selects the system; manual mode rejects mismatches or unidentified discs. The interface supports English and Brazilian Portuguese, codec/hunk guidance and Reset defaults. Report issue creates a diagnostic ZIP of up to 10 MB and opens an email draft with the attachment for review; nothing is sent automatically. Crash logs: %LOCALAPPDATA%/DiscForge CHD/logs. Bug reports: andrethiesen@live.com.
+The scrollable profile menu contains exactly six predefined profiles and any custom profiles saved by the user:
+
+| Profile | Media / command | CHD | Codecs | Hunk |
+| --- | --- | --- | --- | --- |
+| PS1: Performance | PS1 CD / createcd | v5 | cdzs | 19584 B |
+| PS1: Smallest size | PS1 CD / createcd | v5 | cdlz,cdzs,cdzl,cdfl | 19584 B |
+| PS2: Performance | PS2 CD / createcd; DVD / createdvd | v5 | CD cdzs; DVD zstd | CD 19584 B; DVD 4096 B |
+| PS2: Smallest size | PS2 CD / createcd; DVD / createdvd | v5 | CD cdlz,cdzs,cdzl,cdfl; DVD lzma,zstd,zlib,flac | CD 19584 B; DVD 4096 B |
+| Legacy: CHD v4 | CD/DVD via generic chd-v4 wrapper | v4 | DEFLATE / zlib | CD 9792 B; DVD 2048 B |
+| Manual | User-selected platform, media, version, codecs and hunk | v4 or v5 | Configurable valid codecs | Configurable valid hunk |
+
+Performance profiles favor conversion speed. Smallest size profiles select up to four codecs and are usually smaller, slower and content-dependent. Legacy CHD v4 targets older devices or readers, can be larger and slower, and actual compatibility depends on device firmware. Modern devices should use CHD v5. Editing a parameter of a predefined profile switches the selector to Manual without overwriting the preset.
+
+The compression panel scrolls internally, has compact spacing, a resize handle and a Show/Hide compression options control whose expanded/collapsed state persists. When hidden, the profile selector, Save profile button, compact effective summary and Delete originals controls remain visible. Effective compression settings are always visible: detected media when identified, CHD version, codecs, hunk in bytes, command/wrapper, mandatory verification and threads; PS2 profiles distinguish CD and DVD parameters.
+
+Use the single Save profile button beside the selector to open a compact dialog asking for a validated unique name (maximum 60 characters; no paths, invalid characters or reserved names) and validated parameters. For a selected custom profile the dialog confirms Update, offers Save as new and an optional confirmed Delete. Predefined profiles are never overwritten, existing custom profiles are preserved, and custom profiles never enable original-file deletion or change Performance settings.
+
+5. Archive support and extraction
+
+SharpCompress is the only archive extractor; the 7-Zip application and DLL are not included. Supported ZIP/7z/RAR, TAR and TAR.GZ inputs are validated before writing: corrupt archives, encrypted entries, symbolic links, duplicate entries, traversal paths and unsafe names are rejected. Extraction uses disk-backed temporary workspaces because CHDman requires seekable images; direct in-process RAM extraction is not supported and no RAM-drive option is offered.
+
+Check destination free space against the declared unpacked total. The LZMA/LZMA2 dictionary limit is configured once at startup: Automatic uses a RAM-proportional limit with a 128 MiB floor (256 MiB at 8 GiB RAM or more); manual choices are 64, 128, 256 or 512 MiB (512 MiB requires at least 16 GiB RAM). An archive exceeding the limit reports the configured limit and required dictionary size; a limit error does not necessarily mean the archive is corrupt. The dictionary limit is a dictionary-history limit, not an absolute process-memory cap.
+
+Multi-track CUE/BIN sets are preserved. Safely numbered BIN tracks without a CUE use a temporary reconstructed CUE; because original pregaps and indexes may be unknown, source archives are retained in that case. Sources are removed only when Delete original archives is explicitly enabled and every related disc has been converted, verified and promoted successfully.
+
+6. Identification, metadata and covers
+
+Local identification reads ISO 9660 SYSTEM.CNF (`BOOT` for PS1, `BOOT2` for PS2), serials, media type and size without a local game database. Output names use local titles/serials and are version-aware. Selecting or restoring a game starts local identification and, when online options are enabled and the application is idle, automatic metadata and cover lookup without starting conversion. The manual Look up / Retry button only refreshes or retries.
+
+Archives are inspected by internal names and serials. ZIP and RAR use bounded partial header reads where safe (never full extraction for covers); 7z and solid archives use internal names only and are never decompressed for identification. Without a quick serial, lookup falls back to normalized title, platform and region; approximate matches remain unconfirmed and ambiguous results are never chosen arbitrarily. Rapid selection changes cancel stale work. Offline mode keeps local identification, and conversion later confirms identity from media content.
+
+Optional online metadata comes from PSX Data Center per-serial pages (title-list fallback only when a serial is absent) with attribution. Optional covers load on demand by exact serial/platform with xlenore PS2/PS1 covers as serial fallback. Metadata and covers use only a bounded session memory cache; nothing is bundled or persistently stored, and a missing cover or online failure never blocks conversion. Only normalized serial/platform/region/sanitized title are transmitted; local paths, game bytes, hashes and credentials are never sent. HTTPS allowlists, redirect checks, response size/dimension validation and Retry-After handling apply.
+
+A compact, versioned, atomic and bounded technical analysis index stores only normalized path, size, modification time, technical identification, detected serial, state, analyzer version and associated BIN/CUE or multipart-volume signatures; it is not a game/metadata/cover database. On startup and Refresh queue, unchanged files are reused without reopening their contents, only new or modified files are analyzed incrementally, missing references are removed and no whole-collection hashes are computed. Canceled or incomplete analyses are never saved. Background analysis is single-flight, prioritizes the selected item, logs reused/new/modified/removed files, local identification, online queries, failures and the final idle state, and the status never shows Ready while analysis is active. Closing cancels analysis/probe tasks without leaving partial index files, and the application remains idle with no disk activity after tasks finish.
+
+Clicking a loaded cover opens an owned foreground details window with the enlarged cover on the left at a 200% default zoom preserving its original aspect ratio and supporting scrolling, a prominent game title and a multi-column metadata grid on the right showing all available loaded information (title, serial, platform, region, volume label, release date, year, developer, publisher, languages, media type, revision, disc, genre, metadata/cover source, confidence, status, formats and sizes). No new online downloads occur. ESC closes the window and conversion continues.
+
+Settings > Metadata and covers contains Identify games automatically, Look up online information, Load covers online and Save game cover next to the CHD file (off by default). When enabled, saving reuses the cover already obtained during identification and writes it atomically beside the successfully verified/promoted CHD with the same base name and real .jpg or .png extension, never overwrites an existing sidecar and logs success or failure without interrupting conversion. It is a user-requested sidecar, not a persistent cover cache or catalog; respect provider terms and do not redistribute covers.
+
+7. Performance and CHDman selection
+
+Settings > Performance is the single origin for threads, extraction memory and CHDman selection. Automatic threads uses all logical processors; disable it to choose a limit from 1 to the detected logical count. Extraction memory choices and validation are described in section 5.
+
+CHDman offers Automatic (recommended), AMD Zen 3 optimized and Generic x64. Automatic uses the AMD Zen 3 build only on verified compatible AuthenticAMD Zen 3 CPUs with required instructions and OS AVX/XSAVE state; Intel, incompatible or unknown AMD CPUs, missing capabilities and non-x64 hosts use Generic x64. Users may force Generic x64 even on compatible AMD CPUs. Manual choice persists and is revalidated at startup with safe fallback and a clear reason. A custom chdman.exe path overrides the bundled selection, is validated before use and fails cleanly if invalid. The MAME version, active binary and reason are displayed in Performance and About.
+
+8. Original-file deletion and cancellation
+
+Delete original archives is on the main conversion panel beside profiles/parameters, disabled by default and requires explicit confirmation to enable. Original files are removed only after all discs from that input are converted, verified and promoted in the current run. Existing outputs, standalone images, failures, cancellations and verification errors preserve originals. Custom profiles cannot enable deletion.
+
+Pause after current finishes and verifies the current entry, admits no new entries and reports how many remain; resuming revalidates existing outputs before skipping them. Stop Now cancels active work cooperatively without blocking the UI, terminates only owned helper processes, preserves originals and already verified CHDs and removes temporary/partial output. Closing the window while busy cancels active work, waits for cleanup and preserves the same guarantees. A new conversion can be started afterwards.
+
+9. Progress, activity log and telemetry
+
+At conversion start the log records the effective configuration (profile, media, CHDman/MAME, CHD version, codecs, hunk in bytes, threads, extraction memory limit, verification, pipeline, cover saving and original deletion) and per-entry CD/DVD variations.
+
+The activity log keeps Auto-scroll enabled by default and persisted; it follows new messages, respects the reading position when disabled and returns to the latest entry when re-enabled. Severity tokens INFO/STEP/OK/WARN/ERROR and stage tags [ANALYSIS], [EXTRACTION], [CONVERSION], [VERIFICATION], [COVER] and [CLEANUP] (PT-BR localized) distinguish messages in accessible colours without relying on colour alone. Filters, copy and export are preserved. No idle polling timer runs while the application is idle.
+
+The entry timer includes identification, extraction, encoding and verification. CPU and read/write throughput (MiB/s) represent DiscForge CHD and its launched tools; per-entry and process metrics refresh every second and unavailable counters show N/D. Native XAML sparklines show the last 90 seconds with textual values as the accessible source. Bars, status, log and telemetry stay synchronized.
+
+10. Bundled CHD tools and compatibility
+
+Two official-source MAME 0.289 chdman builds (MAME commit babdfe4c79c631064c0fa7c25fec135add75ad85) are bundled: AMD Zen 3 optimized and Generic x64. The CHD v4 wrapper is the generic x64 build and has no Zen 3 restriction. No 7z.exe/7z.dll or console window is used. Unicode and long paths are handled through ASCII-safe temporary staging preserving originals. See docs/COMPATIBILITY.md and THIRD-PARTY.md for the evidence-separated compatibility matrix and third-party notices.
+
+Compatibility with older devices writes CHD v4 using DEFLATE/zlib with fixed hunks (CD 9792 bytes; DVD 2048 bytes); coders/hunk choices do not apply. Files may be larger and compatibility depends on device firmware. Modern devices should use CHD v5 profiles. `chdman verify` confirms CHD container and data integrity, not emulator runtime compatibility.
+
+11. Logs, diagnostics and support
+
+Logs are stored in `<input folder>/temp/log.txt` and `%LOCALAPPDATA%/DiscForge CHD/logs`. Tool staging cache is under `%LOCALAPPDATA%/CHD Optimizer` and contains only pinned CHD binaries (no game catalog or covers). Report issue creates a diagnostic ZIP of up to 10 MB with bounded recent logs and opens an email draft for review; nothing is sent automatically. Crash logs are in `%LOCALAPPDATA%/DiscForge CHD/logs`.
+
+Reset defaults restores standard settings. The interface supports English and Brazilian Portuguese; changing language rebuilds labels without resetting manual codecs or the queue. Bug reports: andrethiesen@live.com or the GitHub issue tracker. Third-party components, licenses and the verified compliance status for 2.8.0: THIRD-PARTY.md and `licenses/` in the package. The separate corresponding-source archive is published alongside the release.

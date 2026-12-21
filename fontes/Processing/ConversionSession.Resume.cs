@@ -1,31 +1,22 @@
-
+﻿
 sealed partial class ConversionSession
 {
-    // Listing validates archive paths without decompressing images or trusting their console type.
+    // Preview lists archive paths without extracting or contacting online services.
     internal async Task PreviewArchiveAsync(string source, string destination, long packed)
     {
         var files = await archiveReader.ListAsync(source, destination).ConfigureAwait(false);
         var serials = files.Select(f => MediaFiles.NormalizeSerial(Path.GetFileName(f.Path)))
             .Append(MediaFiles.NormalizeSerial(Path.GetFileName(source)))
             .Where(s => s.Length > 0).Distinct().ToArray();
+        string format = Path.GetExtension(source).TrimStart('.').ToUpperInvariant();
         var game = new GameInfo
         {
             Source = source, Image = source, Title = MediaFiles.OutputStem(source),
-            SourceFormat = Path.GetExtension(source).TrimStart('.').ToUpperInvariant(),
-            CurrentFormat = Path.GetExtension(source).TrimStart('.').ToUpperInvariant(),
-            SourceSize = packed, CurrentSize = packed, Status = "IDENTIFYING"
+            SourceFormat = format, CurrentFormat = format, SourceSize = packed,
+            CurrentSize = packed, Status = "IDENTIFYING"
         };
+        if (serials.Length == 1) game.Serial = serials[0];
         Show(game);
-        var match = serials.Length > 1 ? null : await database.LookupPreviewAsync(
-            serials.FirstOrDefault() ?? "", game.Title).ConfigureAwait(false);
-        if (match != null)
-        {
-            game.Title = match.Value.Record.Title;
-            game.Serial = match.Value.Record.Serial;
-            game.System = match.Value.System;
-            game.Type = match.Value.Record.Type;
-            game.DatabaseUrl = match.Value.Record.Url;
-        }
         game.Status = "EXTRACTING";
         Show(game);
     }
@@ -44,35 +35,11 @@ sealed partial class ConversionSession
         };
         game.Serial = MediaFiles.NormalizeSerial(Path.GetFileName(media.Path));
         if (game.Serial.Length == 0 && media.CueText != null)
-        {
             game.Serial = MediaFiles.NormalizeSerial(media.CueText);
-        }
-
         if (game.Serial.Length == 0)
-        {
             game.Serial = MediaFiles.NormalizeSerial(Path.GetFileName(source));
-        }
-
+        game.OriginalSerial = game.Serial;
         return game;
-    }
-
-    void Enrich(GameInfo game)
-    {
-        game.Status = "IDENTIFYING";
-        Show(game);
-        GameRecord hit = game.System == "PS2" ? database.Lookup(game.Serial)
-            : database.LookupPs1(game.Serial, game.Title);
-        game.Lookup = hit != null ? "Serial confirmed / " + hit.Provider
-            : !_settings.Online ? "Online lookup disabled" : "No unambiguous database match";
-        if (hit != null)
-        {
-            if (!String.IsNullOrWhiteSpace(hit.Title)) game.Title = hit.Title;
-            game.Type = hit.Type;
-            game.DatabaseUrl = hit.Url;
-        }
-
-        game.Status = "PROCESSING";
-        Show(game);
     }
 
     async Task<bool> ValidExisting(string path)

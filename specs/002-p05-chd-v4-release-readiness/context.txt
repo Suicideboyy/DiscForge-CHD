@@ -1,0 +1,1 @@
+P0.5 concluído: wrapper CHD v4 genérico x64 integrado (AMD não integrado pós-benchmark), proveniência/SBOM/bundle local, suíte Python versionada 140 testes (107 anteriores+33 novos), hardening segurança/resiliência, CI validado localmente (remoto pendente), DEV 584 arquivos atualizado; produção 2.7.0 intacta; sem commit.

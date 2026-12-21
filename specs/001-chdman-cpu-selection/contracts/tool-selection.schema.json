@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DiscForge CHDman tool selection self-test report",
+  "type": "object",
+  "required": ["passed", "simulated", "actual"],
+  "properties": {
+    "passed": { "type": "boolean" },
+    "simulated": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "cpu", "selected", "reason", "compatible"],
+        "properties": {
+          "name": { "type": "string" },
+          "cpu": {
+            "type": "object",
+            "required": ["vendor", "family", "model", "features", "os_avx_state"],
+            "properties": {
+              "vendor": { "type": "string" },
+              "architecture": { "type": "string" },
+              "family": { "type": "integer" },
+              "model": { "type": "integer" },
+              "brand": { "type": "string" },
+              "features": { "type": "array", "items": { "type": "string" } },
+              "missing_features": { "type": "array", "items": { "type": "string" } },
+              "os_avx_state": { "type": "boolean" }
+            }
+          },
+          "selected": { "type": "string", "enum": ["AMD Zen 3", "Generic x64", "Custom", "Error"] },
+          "reason": { "type": "string" },
+          "compatible": { "type": "boolean" },
+          "fallback_used": { "type": "boolean" },
+          "v4_compatible": { "type": "boolean" }
+        }
+      }
+    },
+    "actual": {
+      "type": "object",
+      "required": ["cpu", "selected", "reason", "fallback_used", "v4_compatible"],
+      "properties": {
+        "cpu": { "type": "object" },
+        "selected": { "type": "string" },
+        "reason": { "type": "string" },
+        "fallback_used": { "type": "boolean" },
+        "v4_compatible": { "type": "boolean" }
+      }
+    }
+  }
+}

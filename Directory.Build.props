@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <!-- Single source of truth for the active application version. -->
+    <DiscForgeVersion>2.8.0</DiscForgeVersion>
+    <DiscForgeStage Condition="'$(DiscForgeStage)' == ''">Stable</DiscForgeStage>
+    <Version>$(DiscForgeVersion)</Version>
+    <AssemblyVersion>$(DiscForgeVersion).0</AssemblyVersion>
+    <FileVersion>$(DiscForgeVersion).0</FileVersion>
+    <InformationalVersion>$(DiscForgeVersion)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>DiscForge CHD</Product>
+    <AssemblyTitle>DiscForge CHD</AssemblyTitle>
+    <Company>DiscForge CHD</Company>
+  </PropertyGroup>
+</Project>

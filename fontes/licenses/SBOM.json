@@ -1,0 +1,539 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:9d1f5c2e-7b2a-4d6e-9a1b-5c3d2e1f0a90",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-20T12:00:00Z",
+    "tools": [
+      {
+        "vendor": "DiscForge CHD",
+        "name": "local-p16-provenance-audit",
+        "version": "2"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "name": "DiscForge CHD",
+      "version": "2.8.0"
+    },
+    "properties": [
+      {
+        "name": "discforge:complianceStatus",
+        "value": "cleared"
+      },
+      {
+        "name": "discforge:notice",
+        "value": "Objective compliance verified for 2.8.0: pinned binary/source hashes and build scripts match; license texts/notices are automatically included in the portable package; the separate corresponding-source archive is published as a release asset with the binary distribution. No catalog, covers or third-party cover art are bundled; online metadata/covers are requested on demand with attribution under provider terms. Verified components need no new audit while version/license/distribution are unchanged; updates need incremental review only."
+      },
+      {
+        "name": "discforge:auditEvidence",
+        "value": "BuildTools/ChdMan/README.md, BuildTools/ChdV4/README.md, THIRD-PARTY.md, MAME-NOTICE.txt, COMPONENTS.json, corresponding-source archive checksums and P2.0 provenance evidence"
+      },
+      {
+        "name": "discforge:correspondingSourceAsset",
+        "value": "DiscForge-CHD-2.8.0-corresponding-source.zip (separate release asset published alongside the portable ZIP, not inside it)"
+      },
+      {
+        "name": "discforge:coverSources",
+        "value": "On-demand runtime metadata/cover URLs only with attribution and bounded memory-only session cache; no catalog, covers or third-party cover art bundled in package or public pages; optional personal sidecar saving grants no redistribution right."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "chdman-amd-zen3",
+      "name": "MAME chdman AMD Zen 3",
+      "version": "0.289 (babdfe4c79c631064c0fa7c25fec135add75ad85)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0ad59cbd71828af97172c0779a37a15166f80e0a8d5c0bb1b7d33be93786122"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mamedev/mame/tree/babdfe4c79c631064c0fa7c25fec135add75ad85"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/mamedev/mame/archive/babdfe4c79c631064c0fa7c25fec135add75ad85.tar.gz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:file",
+          "value": "fontes/tools/chdman-amd-zen3.exe"
+        },
+        {
+          "name": "discforge:sourceArchiveSha256",
+          "value": "5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4"
+        },
+        {
+          "name": "discforge:flags",
+          "value": "TOOLS=1 EMULATOR=0 OPTIMIZE=3 LTO=1 STRIP_SYMBOLS=1 ARCHOPTS=-march=znver3 -mtune=znver3"
+        },
+        {
+          "name": "discforge:buildScript",
+          "value": "BuildTools/ChdMan/build.ps1"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "chdman-x64",
+      "name": "MAME chdman generic x64",
+      "version": "0.289 (babdfe4c79c631064c0fa7c25fec135add75ad85)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "284a40208b1f46f5b25d963d5119bb051848baa803aa95fc678e9ec5d2b4dc54"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mamedev/mame/tree/babdfe4c79c631064c0fa7c25fec135add75ad85"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/mamedev/mame/archive/babdfe4c79c631064c0fa7c25fec135add75ad85.tar.gz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:file",
+          "value": "fontes/tools/chdman-x64.exe"
+        },
+        {
+          "name": "discforge:sourceArchiveSha256",
+          "value": "5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4"
+        },
+        {
+          "name": "discforge:flags",
+          "value": "TOOLS=1 EMULATOR=0 OPTIMIZE=3 LTO=1 STRIP_SYMBOLS=1 ARCHOPTS=-march=x86-64 -mtune=generic"
+        },
+        {
+          "name": "discforge:buildScript",
+          "value": "BuildTools/ChdMan/build.ps1"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "chd-v4-wrapper",
+      "name": "DiscForge CHD v4 wrapper (generic x64)",
+      "version": "2.5.0-source + MAME babdfe4c79c631064c0fa7c25fec135add75ad85",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8e11a69929a8e833f632d1959b1aae1d2cfcc1d9c4c181473bfd7f2ede6458b0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause AND GPL-2.0-only AND MIT AND Zlib AND BSD-3-Clause AND BSL-1.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mamedev/mame/tree/babdfe4c79c631064c0fa7c25fec135add75ad85"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:file",
+          "value": "fontes/tools/chd-v4.exe"
+        },
+        {
+          "name": "discforge:source",
+          "value": "BuildTools/ChdV4/main.cpp"
+        },
+        {
+          "name": "discforge:sourceSha256",
+          "value": "47de891fb3f413388f2a0f958071cb8f4cb5ad5e494e24e0375ac3376ddbf65a"
+        },
+        {
+          "name": "discforge:flags",
+          "value": "-std=c++20 -O3 -m64 -march=x86-64 -mtune=generic -flto=auto -static -municode"
+        },
+        {
+          "name": "discforge:buildScript",
+          "value": "BuildTools/ChdV4/build.ps1"
+        },
+        {
+          "name": "discforge:amdCandidateNotIntegrated",
+          "value": "25c7311fc70f6e38b319b078daaac7840227687a97e7c174d0a21c55e5e597a0"
+        },
+        {
+          "name": "discforge:historicalWrapperRetired",
+          "value": "1aa6a1d48d4232a2e44911562d91096e672ee2c591093c0fe4cd45ed5175a0d7"
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "bom-ref": "dotnet-runtime",
+      "name": ".NET Runtime",
+      "version": "10.0.16",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/dotnet/runtime"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "windows-app-sdk",
+      "name": "Windows App SDK / WinUI 3",
+      "version": "2.7.2",
+      "licenses": [
+        {
+          "expression": "Microsoft AND MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/microsoft/WindowsAppSDK/releases/tag/v2.7.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "webview2-sdk",
+      "name": "WebView2 SDK",
+      "version": "1.0.4402.50",
+      "licenses": [
+        {
+          "expression": "Microsoft"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sharpcompress",
+      "name": "SharpCompress",
+      "version": "0.50.12",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/adamhathcock/sharpcompress/tree/0.50.12"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "mame-utils",
+      "name": "MAME utilities/OSD",
+      "version": "bundled with MAME babdfe4c79c631064c0fa7c25fec135add75ad85",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mamedev/mame"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:sourceArchiveSha256",
+          "value": "5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "expat",
+      "name": "Expat",
+      "version": "bundled with MAME babdfe4c79c631064c0fa7c25fec135add75ad85",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/libexpat/libexpat"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:sourceArchiveSha256",
+          "value": "5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "zlib",
+      "name": "zlib",
+      "version": "bundled with MAME babdfe4c79c631064c0fa7c25fec135add75ad85",
+      "licenses": [
+        {
+          "expression": "Zlib"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/madler/zlib"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:sourceArchiveSha256",
+          "value": "5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "zstd",
+      "name": "Zstandard",
+      "version": "bundled with MAME babdfe4c79c631064c0fa7c25fec135add75ad85",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/facebook/zstd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:sourceArchiveSha256",
+          "value": "5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "flac",
+      "name": "FLAC",
+      "version": "bundled with MAME babdfe4c79c631064c0fa7c25fec135add75ad85",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/xiph/flac"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:sourceArchiveSha256",
+          "value": "5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "utf8proc",
+      "name": "utf8proc",
+      "version": "bundled with MAME babdfe4c79c631064c0fa7c25fec135add75ad85",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/JuliaStrings/utf8proc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:sourceArchiveSha256",
+          "value": "5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lzma-sdk",
+      "name": "LZMA SDK",
+      "version": "bundled with MAME babdfe4c79c631064c0fa7c25fec135add75ad85",
+      "licenses": [
+        {
+          "expression": "Public Domain"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://www.7-zip.org/sdk.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:sourceArchiveSha256",
+          "value": "5426aca8d17ebf442e333496874df9cd628410b399ad9210a2b37f31d4bf05a4"
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "bom-ref": "psx-data-center",
+      "name": "PSX Data Center online metadata and cover provider",
+      "licenses": [
+        {
+          "expression": "NOASSERTION"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://psxdatacenter.com/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:usage",
+          "value": "Optional on-demand metadata/cover URLs by serial or title; attribution shown; not bundled"
+        },
+        {
+          "name": "discforge:redistributionStatus",
+          "value": "not-bundled: on-demand metadata/cover URL only with attribution; no catalog or covers redistributed; users respect provider terms"
+        },
+        {
+          "name": "discforge:localSidecarSaving",
+          "value": "User-requested personal sidecar only; not a cache or redistribution right"
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "bom-ref": "xlenore-ps2-covers",
+      "name": "xlenore/ps2-covers serial cover fallback",
+      "licenses": [
+        {
+          "expression": "NOASSERTION"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/xlenore/ps2-covers"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:usage",
+          "value": "Optional on-demand serial cover fallback; session memory only; not bundled"
+        },
+        {
+          "name": "discforge:redistributionStatus",
+          "value": "not-bundled: on-demand serial cover fallback URL only with attribution; no covers redistributed; users respect repository terms"
+        },
+        {
+          "name": "discforge:localSidecarSaving",
+          "value": "User-requested personal sidecar only; not a cache or redistribution right"
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "bom-ref": "xlenore-psx-covers",
+      "name": "xlenore/psx-covers serial cover fallback",
+      "licenses": [
+        {
+          "expression": "NOASSERTION"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/xlenore/psx-covers"
+        }
+      ],
+      "properties": [
+        {
+          "name": "discforge:usage",
+          "value": "Optional on-demand serial cover fallback; session memory only; not bundled"
+        },
+        {
+          "name": "discforge:redistributionStatus",
+          "value": "not-bundled: on-demand serial cover fallback URL only with attribution; no covers redistributed; users respect repository terms"
+        },
+        {
+          "name": "discforge:localSidecarSaving",
+          "value": "User-requested personal sidecar only; not a cache or redistribution right"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "chdman-amd-zen3",
+      "dependsOn": [
+        "mame-utils",
+        "expat",
+        "zlib",
+        "zstd",
+        "flac",
+        "utf8proc",
+        "lzma-sdk"
+      ]
+    },
+    {
+      "ref": "chdman-x64",
+      "dependsOn": [
+        "mame-utils",
+        "expat",
+        "zlib",
+        "zstd",
+        "flac",
+        "utf8proc",
+        "lzma-sdk"
+      ]
+    },
+    {
+      "ref": "chd-v4-wrapper",
+      "dependsOn": [
+        "mame-utils",
+        "expat",
+        "zlib",
+        "zstd",
+        "flac",
+        "utf8proc",
+        "lzma-sdk"
+      ]
+    }
+  ]
+}

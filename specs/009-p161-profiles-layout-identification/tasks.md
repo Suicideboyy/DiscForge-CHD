@@ -1,0 +1,9 @@
+# Tasks: P1.6.1
+
+- [ ] T001 Profile UI simplification: single Save profile button beside selector; remove Custom profiles section; compact name dialog with validation/update confirmation/save-as-new/delete confirmation; preset immutability; preserve existing custom profiles; all parameters editable.
+- [ ] T002 Pre-conversion identification: archive quick list/name serial/title/region hints; bounded partial header probe (ZIP/7Z/RAR via SharpCompress, CUE reference, ≤512 KiB, no full extraction); selection probe generation/cancellation; GamePanel immediate local+online metadata/cover lookup using session caches and mockable services; offline local identification.
+- [ ] T003 Title/platform/region fallback lookup when no quick serial; approximate unconfirmed; no queue-proportional requests; conversion media-content confirmation preserved.
+- [ ] T004 Layout: compression card internal scroll/adaptive height, compact spacing/summary, Show/Hide compression options toggle persisted, collapsed keeps selector/Save/summary/delete; no overlap/clipping with processing/log; resize/DPI validation.
+- [ ] T005 Tests: P161 self-tests (archive probe/names/serials/region/limits/layout helpers) + isolated UI (`--p161-ui-test`) with mock transport, idle/no encode, compressed archives, rapid switching, offline, custom profiles, expand/collapse, no-overlap/screenshots; keep old suite updated.
+- [ ] T006 Docs/changelog/context: EN/PT update, changelog single 2.7.0 DEV 10 topics, Spec Kit 009 artifacts, context <=500.
+- [ ] T007 Evidence/gate: versions/DEV/p161 generator/manifest; validate_dev P1.6.1 gate; full suite, Release app/Launcher/HostPatcher 0 warnings, adversarial review P0=P1=P2=P3=0, promote DEV preserving data, single shortcut isolated/maximized, production hashes, no commit/push/release.

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DiscForge CHD 2.8.0 features: conversion profiles, optimized CHDman selection, queue pipeline, metadata and covers, progress log and telemetry.">
+  <title>Features — DiscForge CHD</title>
+  <link rel="icon" href="assets/discforge-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="DiscForge CHD home">
+        <img src="assets/discforge-logo.png" width="34" height="34" alt="">
+        <span>DiscForge CHD<small>Windows x64 · Version 2.8.0</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html" aria-current="page">Features</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="breadcrumbs"><a href="index.html">Home</a> / Features</p>
+    <section aria-labelledby="title">
+      <h1 id="title">Features</h1>
+      <p class="lead">DiscForge CHD 2.8.0 focuses on a clear conversion workflow, safe file handling and useful information while work is running.</p>
+    </section>
+
+    <section class="section" aria-labelledby="profiles-title">
+      <div class="section-head">
+        <h2 id="profiles-title">Conversion profiles</h2>
+        <p>Presets stay immutable; editing a parameter switches to Manual. Custom profiles are validated, persisted with your preferences and appear in the same menu.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Profile</th><th>Media and command</th><th>CHD</th><th>Codecs</th><th>Hunk</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PS1: Performance</strong></td><td>PS1 CD · createcd</td><td>v5</td><td><code>cdzs</code></td><td>19,584 B</td></tr>
+            <tr><td><strong>PS1: Smallest size</strong></td><td>PS1 CD · createcd</td><td>v5</td><td><code>cdlz,cdzs,cdzl,cdfl</code></td><td>19,584 B</td></tr>
+            <tr><td><strong>PS2: Performance</strong></td><td>PS2 CD · createcd; DVD · createdvd</td><td>v5</td><td>CD <code>cdzs</code>; DVD <code>zstd</code></td><td>CD 19,584 B; DVD 4,096 B</td></tr>
+            <tr><td><strong>PS2: Smallest size</strong></td><td>PS2 CD · createcd; DVD · createdvd</td><td>v5</td><td>CD <code>cdlz,cdzs,cdzl,cdfl</code>; DVD <code>lzma,zstd,zlib,flac</code></td><td>CD 19,584 B; DVD 4,096 B</td></tr>
+            <tr><td><strong>Legacy: CHD v4</strong></td><td>CD/DVD via generic chd-v4 wrapper</td><td>v4</td><td>DEFLATE / zlib</td><td>CD 9,792 B; DVD 2,048 B</td></tr>
+            <tr><td><strong>Manual</strong></td><td>User-selected platform, media, version, codecs and hunk</td><td>v4 or v5</td><td>Configurable valid codecs</td><td>Configurable valid hunk</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="chdman-title">
+      <div class="grid cols-2">
+        <article class="card">
+          <span class="kicker">CHDman</span>
+          <h2 id="chdman-title">Optimized CHDman and CPU selection</h2>
+          <p>Two official-source MAME 0.289 <code>chdman</code> builds are bundled: an AMD Zen 3 optimized variant and a generic x64 fallback. Automatic selection uses Zen 3 only on verified compatible CPUs and OS AVX/XSAVE state; otherwise it uses generic x64. Users can force generic x64 or provide a validated custom executable. The active binary, MAME version and selection reason are shown in Settings and About.</p>
+        </article>
+        <article class="card">
+          <span class="kicker">Queue</span>
+          <h2>Collection processing and pipeline</h2>
+          <p>Queues can be built from folders, explicit files, archives or drag and drop. Unchanged items are reused from the technical analysis index. A controlled pre-extraction pipeline overlaps safe preparation work while keeping one extractor and one CHDman process active. Pause finishes and verifies the current entry; Stop Now and window close clean up owned processes and temporary files without blocking the UI.</p>
+        </article>
+        <article class="card">
+          <span class="kicker">Metadata</span>
+          <h2>Online game identification</h2>
+          <p>Local identification reads ISO 9660 <code>SYSTEM.CNF</code> (<code>BOOT</code>/<code>BOOT2</code>) without a local game database. Optional metadata is fetched on demand from PSX Data Center with attribution; title fallback, approximate matches, ambiguity handling and offline operation are built in. Only normalized technical fields are sent — never paths, game bytes, hashes or credentials.</p>
+        </article>
+        <article class="card">
+          <span class="kicker">Covers</span>
+          <h2>Cover viewer and cover export</h2>
+          <p>Covers load on demand by serial with xlenore repository fallback and stay only in a bounded session memory cache. Click a loaded cover to open an owned details window with a 200% enlarged scrollable image, aspect ratio preserved and a multi-column metadata grid. Optionally save the already loaded cover next to the verified CHD with its real image extension, atomically and without overwriting existing files.</p>
+        </article>
+        <article class="card">
+          <span class="kicker">Telemetry</span>
+          <h2>Progress, Activity log and system telemetry</h2>
+          <p>Current-file progress covers preparation, extraction, conversion, verification, promotion and cleanup without resetting between stages; queue progress integrates finished, existing, failed and remaining entries. The event-driven activity log offers filters, copy/export, persisted auto-scroll, severity tokens and stage tags. Native XAML charts show CPU, disk and effective conversion speed.</p>
+        </article>
+        <article class="card">
+          <span class="kicker">Extraction</span>
+          <h2>Archive extraction and memory control</h2>
+          <p>SharpCompress handles ZIP/7z/RAR, TAR and TAR.GZ without 7-Zip executables or DLLs. Unsafe paths, links, duplicates, encryption and CRC mismatches are rejected before writing. Destination free space is checked against the declared total, disk-backed temporary workspaces are used, and LZMA/LZMA2 dictionary limits are configured once at startup with clear PT/EN limit messages.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="analysis-title">
+      <div class="card muted">
+        <h2 id="analysis-title">Incremental analysis and a quiet idle state</h2>
+        <p>The compact, versioned, atomic technical analysis index stores only normalized paths, sizes, modification times, technical identification, detected serials, state, analyzer version and dependency signatures. It never stores online metadata, covers or a game catalog. On startup, unchanged files are reused without opening their contents, new or modified files are analyzed incrementally, missing references are removed and the application stays effectively idle with no disk activity after tasks finish.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="compat-title">
+      <div class="section-head">
+        <h2 id="compat-title">Compatibility notes</h2>
+        <p>Use the <a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/docs/COMPATIBILITY.md">CHD compatibility matrix</a> for evidence categories and limitations.</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card"><h3>CHD v5 profiles</h3><p>Use modern codecs such as Zstandard and compressed CD/DVD combinations intended for current libchdr-based emulators with the required codec support.</p></div>
+        <div class="card"><h3>Legacy CHD v4</h3><p>Writes DEFLATE/zlib with fixed CD/DVD hunks for older readers. Files may be larger or slower and actual device support depends on firmware.</p></div>
+        <div class="card"><h3>Verification scope</h3><p><code>chdman verify</code> confirms container and data integrity. It is not emulator runtime validation; emulator rows in the matrix are documented support, not runtime tests.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>DiscForge CHD 2.8.0 · Windows x64 portable</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="download.html">Download</a>
+        <a href="documentation.html">Documentation</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD">GitHub</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD/issues">Issues</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/THIRD-PARTY.md">Licenses</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

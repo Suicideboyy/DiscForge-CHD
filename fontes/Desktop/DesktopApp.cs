@@ -9,7 +9,7 @@ public sealed partial class DesktopApp : Application
     public DesktopApp(string[] arguments)
     {
         this.arguments = arguments;
-        RequestedTheme = ApplicationTheme.Light;
+        RequestedTheme = ApplicationTheme.Dark;
         UnhandledException += (_, e) => CrashReporter.Record(e.Exception, "WinUI.UnhandledException");
         InitializeComponent();
     }

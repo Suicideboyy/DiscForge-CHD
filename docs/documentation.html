@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DiscForge CHD documentation: installation, quick start, conversion settings, profiles, metadata and compatibility.">
+  <title>Documentation — DiscForge CHD</title>
+  <link rel="icon" href="assets/discforge-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="DiscForge CHD home">
+        <img src="assets/discforge-logo.png" width="34" height="34" alt="">
+        <span>DiscForge CHD<small>Windows x64 · Version 2.8.0</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="documentation.html" aria-current="page">Documentation</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="breadcrumbs"><a href="index.html">Home</a> / Documentation</p>
+    <section aria-labelledby="title">
+      <h1 id="title">Documentation</h1>
+      <p class="lead">Installation, everyday usage, settings and compatibility guidance for DiscForge CHD 2.8.0.</p>
+    </section>
+
+    <section class="section" aria-labelledby="install-title">
+      <div class="section-head">
+        <h2 id="install-title">Installation</h2>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <ol class="steps">
+            <li><strong>Download the portable ZIP</strong> and extract the complete archive to an empty folder.</li>
+            <li><strong>Keep the folders together</strong> — <code>DiscForge-CHD.exe</code>, <code>app</code>, <code>documentation</code> and <code>licenses</code>.</li>
+            <li><strong>Run DiscForge-CHD.exe.</strong> No installer, .NET installation, WebView2 Runtime or 7-Zip installation is needed.</li>
+          </ol>
+        </div>
+        <div class="card muted">
+          <h3>First launch</h3>
+          <p>The window starts maximized. On a clean installation the origin and destination fields are empty, standard settings are active, all six predefined profiles are available, no custom profiles exist, original-file deletion is off and the bundled CHDman is selected automatically.</p>
+          <p>User data is stored under <code>%LOCALAPPDATA%/DiscForge CHD</code>; the optional tool cache is under <code>%LOCALAPPDATA%/CHD Optimizer</code> and contains only pinned CHD binaries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="usage-title">
+      <div class="section-head">
+        <h2 id="usage-title">Using DiscForge CHD</h2>
+        <p>Detailed instructions are in the <a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/USER-GUIDE.txt">User Guide</a> (English) and the <a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/docs/pt-BR/USER-GUIDE.txt">Guia do usuário</a> (Português do Brasil).</p>
+      </div>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>Conversion workflow</h3>
+          <ul class="list">
+            <li>Choose an origin folder, select files/archives or drag and drop. The queue is listed without full extraction or proportional online requests.</li>
+            <li>Choose the destination. Changing the origin defaults the destination to its <code>otimizados</code> subfolder.</li>
+            <li>Select a conversion profile and review the always-visible effective compression settings.</li>
+            <li>Start conversion. Use Pause after current, Stop Now, or Open output; originals are protected unless deletion is explicitly enabled and verification succeeds.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Supported inputs and archives</h3>
+          <p>PS1 and PS2 ISO, BIN/CUE, existing CHD images and supported ZIP/7z/RAR, TAR and TAR.GZ archives. SharpCompress is the only extractor. Unsafe paths, symlinks, duplicates, encrypted entries and corrupt archives are rejected before writing. Multi-track CUE files are preserved; safely numbered BIN tracks without a CUE receive a temporary reconstructed CUE while the source archive is retained.</p>
+        </article>
+        <article class="card">
+          <h3>Profiles and effective settings</h3>
+          <p>Six predefined profiles cover PS1/PS2 performance, smallest size, legacy CHD v4 and manual control. Custom profiles are created with the single <strong>Save profile</strong> button, validated, and kept in the same selector. Presets are never overwritten. The compression panel has internal scrolling, a resize handle and a persisted Show/Hide control.</p>
+        </article>
+        <article class="card">
+          <h3>Progress, log and telemetry</h3>
+          <p>The current-file bar covers preparation, extraction, conversion, verification, promotion and cleanup without resetting; queue progress integrates all entries. Unmeasurable stages use indeterminate progress. The activity log provides persisted auto-scroll, severity tokens, stage tags, filters, copy/export, and live CPU/disk/speed telemetry.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="settings-title">
+      <div class="section-head">
+        <h2 id="settings-title">Settings</h2>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Performance</h3>
+          <p>Single location for automatic/manual thread count, extraction memory limit and CHDman selection. Automatic threads uses all logical processors. Extraction memory is Automatic (RAM-proportional, 128 MiB floor) or 64/128/256/512 MiB, with 512 MiB requiring at least 16 GiB RAM. Chdman offers Automatic, AMD Zen 3 optimized and Generic x64, plus a validated custom executable path. The selected binary, MAME version and reason are shown.</p>
+        </div>
+        <div class="card">
+          <h3>Metadata and covers</h3>
+          <p>Independent toggles control automatic identification, online metadata lookup, online covers and saving the loaded cover next to the verified CHD (off by default, atomic, same base name, never overwrites). Metadata and covers use only a bounded session memory cache; no local game database or persistent cover catalog exists. Online failures never block conversion or change output integrity.</p>
+        </div>
+        <div class="card">
+          <h3>General and Conversion</h3>
+          <p>Language (English / Brazilian Portuguese), default platform/media/version, codecs, hunk sizes, default paths and other conversion defaults are grouped in Settings. Delete original archives remains on the main conversion panel, disabled by default and requiring explicit confirmation.</p>
+        </div>
+        <div class="card">
+          <h3>Compatibility</h3>
+          <p>See the <a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/docs/COMPATIBILITY.md">CHD compatibility matrix</a> for locally tested CHD-tool evidence, documented emulator/libchdr support and unknown/partial cases. CHD v5 with Zstandard targets modern readers; Legacy CHD v4 targets older devices with firmware-dependent results. <code>chdman verify</code> is not emulator runtime validation.</p>
+        </div>
+        <div class="card">
+          <h3>Logs and diagnostics</h3>
+          <p>Logs are written to <code>temp/log.txt</code> under the input folder and to <code>%LOCALAPPDATA%/DiscForge CHD/logs</code>. The Report issue action creates a diagnostic ZIP of up to 10 MB and opens an email draft for review; nothing is sent automatically. Crash logs are bounded and stored in the same logs folder.</p>
+        </div>
+        <div class="card">
+          <h3>Further documentation</h3>
+          <ul class="list">
+            <li><a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/README.md">README</a></li>
+            <li><a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/SOURCE.md">Source guide</a></li>
+            <li><a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/THIRD-PARTY.md">Third-party components and licenses</a></li>
+            <li><a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/docs/QUALITY-GATES.md">Quality gates</a></li>
+            <li><a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/TESTS.txt">Test history</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>DiscForge CHD 2.8.0 · Windows x64 portable</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="download.html">Download</a>
+        <a href="documentation.html">Documentation</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD">GitHub</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD/issues">Issues</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/THIRD-PARTY.md">Licenses</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

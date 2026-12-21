@@ -1,0 +1,1 @@
+P0.4.2 concluído: variantes oficiais chdman AMD Zen3 e x64 integradas com seleção CPUID/OS segura e fallback, staging Unicode/extensos, guarda v4 separada, About/logs, docs/licenças, Spec Kit 1.5.1. 58+49 testes PASS; DEV atualizado, produção 2.7.0 intacta; sem commit.

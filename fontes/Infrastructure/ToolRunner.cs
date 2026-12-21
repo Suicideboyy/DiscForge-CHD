@@ -1,10 +1,15 @@
-
-/// <summary>Runs isolated converters, streams bounded diagnostics, and owns cancellation.</summary>
-sealed class ToolRunner(Action<string> report, Func<string> workingDirectory)
+﻿
+/// <summary>Runs isolated converters, streams bounded diagnostics, and owns
+/// cooperative cancellation without blocking caller/UI threads.</summary>
+sealed class ToolRunner(Action<string> report, Func<string> workingDirectory,
+    Action<double> percent = null)
 {
     public async Task<ProcessResult> RunAsync(string name, string[] args, bool progress)
     {
-        var start = new ProcessStartInfo(Path.Combine(BundledTools.Tools, name))
+        CancellationToken runToken = Engine.Token;
+        runToken.ThrowIfCancellationRequested();
+        using var staging = StagedInvocation.Prepare(name, args, workingDirectory(), runToken);
+        var start = new ProcessStartInfo(BundledTools.ResolveExecutable(name))
         {
             UseShellExecute = false,
             CreateNoWindow = true,
@@ -13,46 +18,157 @@ sealed class ToolRunner(Action<string> report, Func<string> workingDirectory)
             RedirectStandardInput = true,
             StandardOutputEncoding = Encoding.UTF8,
             StandardErrorEncoding = Encoding.UTF8,
-            WorkingDirectory = workingDirectory()
+            WorkingDirectory = staging.WorkingDirectory
         };
-        foreach (string argument in args) start.ArgumentList.Add(argument);
+        foreach (string argument in staging.Arguments) start.ArgumentList.Add(argument);
         using var process = new Process { StartInfo = start };
-        Engine.ThrowIfCancelled();
+        runToken.ThrowIfCancellationRequested();
+        using var invocation = ChildProcessJob.Invocation.Create();
+        int processId = -1;
         process.Start();
+        processId = process.Id;
+        // Prefer the per-invocation job (a process cannot belong to two unrelated
+        // root jobs); fall back to the app-wide crash-safety job if creation failed.
+        if (invocation == null || !invocation.Assign(process))
+            ChildProcessJob.Assign(process);
         AppProcessRegistry.Register(process);
-        using var cancellation = Engine.Token.Register(() =>
-        {
-            try { if (!process.HasExited) process.Kill(entireProcessTree: true); }
-            catch (Exception) { } // The converter may have exited concurrently.
-        });
+        // Cancellation callbacks must never kill a process synchronously on the
+        // thread that requested the stop (typically the UI thread). The token
+        // only signals this task; termination runs asynchronously below.
+        var cancelSignal = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var cancellation = runToken.Register(() => cancelSignal.TrySetResult(true));
+        bool cancellationTerminated = false;
         try
         {
             process.StandardInput.Close();
             var text = new StringBuilder();
             object gate = new();
             bool truncated = false;
-            void Emit(string value)
+            int stdoutEmitted = 0, stderrEmitted = 0;
+            const int LogLineLimit = 100;
+            void Emit(string value, bool isStderr)
             {
+                // A late reader surviving a Stop Now must never leak lines into a
+                // new conversion or mutate the restarted run's state.
+                if (runToken.IsCancellationRequested) return;
+                value = staging.RestorePaths(value);
                 lock (gate)
                 {
                     if (text.Length + value.Length < 16000000) text.AppendLine(value);
                     else truncated = true;
                 }
-                if (!progress) return;
-                var match = Regex.Match(value, @"(?<!\d)(\d{1,3}(?:[.,]\d+)?)\s*%");
-                if (match.Success) report("Etapa: " + match.Groups[1].Value + "%");
+                if (string.IsNullOrWhiteSpace(value)) return;
+                if (progress)
+                {
+                    var match = Regex.Match(value, @"(?<!\d)(\d{1,3}(?:[.,]\d+)?)\s*%");
+                    if (match.Success)
+                    {
+                        double parsedFraction = double.TryParse(match.Groups[1].Value.Replace(',', '.'),
+                            NumberStyles.Float, CultureInfo.InvariantCulture, out double parsedValue)
+                            ? Math.Clamp(parsedValue / 100.0, 0, 1) : 0;
+                        percent?.Invoke(parsedFraction);
+                        report("Etapa: " + match.Groups[1].Value + "%");
+                        return;
+                    }
+                }
+                string line = value.Trim();
+                if (line.Length > 600) line = line[..600] + " [truncated]";
+                if (isStderr)
+                {
+                    if (stderrEmitted++ < LogLineLimit) report("Tool stderr: " + line);
+                }
+                else if (stdoutEmitted++ < LogLineLimit)
+                {
+                    report("Tool stdout: " + line);
+                }
             }
-            await Task.WhenAll(ReadLinesAsync(process.StandardOutput, Emit),
-                ReadLinesAsync(process.StandardError, Emit)).ConfigureAwait(false);
-            await process.WaitForExitAsync(Engine.Token).ConfigureAwait(false);
-            Engine.ThrowIfCancelled();
+            var stdoutTask = ReadLinesAsync(process.StandardOutput, line => Emit(line, false));
+            var stderrTask = ReadLinesAsync(process.StandardError, line => Emit(line, true));
+            var exitTask = process.WaitForExitAsync();
+            if (runToken.IsCancellationRequested) cancelSignal.TrySetResult(true);
+            var first = await Task.WhenAny(exitTask, cancelSignal.Task).ConfigureAwait(false);
+            if (first == cancelSignal.Task)
+            {
+                cancellationTerminated = true;
+                report("Cancelando: encerrando processos...");
+                await StopProcessTreeAsync(process, exitTask, invocation).ConfigureAwait(false);
+                await WaitBoundedAsync(Task.WhenAll(stdoutTask, stderrTask), 3000).ConfigureAwait(false);
+                // Observe any reader task that could not finish after forced termination.
+                _ = Task.WhenAll(stdoutTask, stderrTask).ContinueWith(t => _ = t.Exception,
+                    TaskContinuationOptions.OnlyOnFaulted);
+                throw new OperationCanceledException(runToken);
+            }
+            await Task.WhenAll(stdoutTask, stderrTask).ConfigureAwait(false);
+            await exitTask.ConfigureAwait(false);
+            runToken.ThrowIfCancellationRequested();
             if (truncated)
                 throw new IOException("Tool output exceeded the limit; "
                     + "operation stopped to prevent an incomplete listing.");
-            if (progress && process.ExitCode == 0) report("Etapa: 100%");
+            if (process.ExitCode == 0) staging.Commit(runToken);
+            if (progress && process.ExitCode == 0)
+            {
+                percent?.Invoke(1.0);
+                report("Etapa: 100%");
+            }
             return new ProcessResult { Code = process.ExitCode, Text = text.ToString() };
         }
-        finally { AppProcessRegistry.Unregister(process.Id); }
+        catch (OperationCanceledException) when (!cancellationTerminated)
+        {
+            // Cancellation requested just after the process exited (for example
+            // during staging commit): guarantee the owned tree is gone.
+            if (!process.HasExited || invocation != null)
+            {
+                report("Cancelando: encerrando processos...");
+                try { await StopProcessTreeAsync(process, null, invocation).ConfigureAwait(false); } catch (Exception) { }
+            }
+            throw;
+        }
+        finally
+        {
+            if (processId >= 0) AppProcessRegistry.Unregister(processId);
+        }
+    }
+
+    static async Task StopProcessTreeAsync(Process process, Task exitTask,
+        ChildProcessJob.Invocation invocation)
+    {
+        try { invocation?.Terminate(); } catch (Exception) { }
+        bool exited = false;
+        try { exited = process.HasExited; } catch (Exception) { exited = true; }
+        try
+        {
+            if (!exited)
+            {
+                var killTask = Task.Run(() =>
+                {
+                    try { process.Kill(entireProcessTree: true); } catch (Exception) { }
+                });
+                await Task.WhenAny(killTask, Task.Delay(5000)).ConfigureAwait(false);
+            }
+        }
+        catch (Exception) { }
+        Task wait = exitTask ?? SafeWaitForExit(process);
+        try { await wait.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false); }
+        catch (TimeoutException)
+        {
+            _ = wait.ContinueWith(t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
+            try { invocation?.Terminate(); } catch (Exception) { }
+            try { if (!process.HasExited) process.Kill(); } catch (Exception) { }
+            try { await SafeWaitForExit(process).WaitAsync(TimeSpan.FromSeconds(2)).ConfigureAwait(false); }
+            catch (Exception) { }
+        }
+        catch (Exception) { }
+    }
+
+    static async Task SafeWaitForExit(Process process)
+    {
+        try { await process.WaitForExitAsync().ConfigureAwait(false); } catch (Exception) { }
+    }
+
+    static async Task WaitBoundedAsync(Task task, int milliseconds)
+    {
+        try { await task.WaitAsync(TimeSpan.FromMilliseconds(milliseconds)).ConfigureAwait(false); }
+        catch (Exception) { }
     }
 
     // Native tools redraw progress with carriage returns; ordinary ReadLine misses these updates.

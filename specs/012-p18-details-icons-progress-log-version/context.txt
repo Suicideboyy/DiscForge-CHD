@@ -1,0 +1,1 @@
+P1.8 concluida: detalhes 200%/grade multicolunas, icones vetoriais, progresso ciclo completo/fila, log modernizado, versao 2.8.0 DEV centralizada, changelog 10 topicos; suite 241/241, gate 55/55 (49 preservados), revisao P0=P1=P2=P3=0, evidencia p18, sem commit/push; aguardando aprovacao.

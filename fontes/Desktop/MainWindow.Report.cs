@@ -4,9 +4,13 @@ sealed partial class MainWindow
     // Review comes first; Simple MAPI then opens a draft with the report attached.
     async Task ReportIssueAsync()
     {
+        if (reportInProgress) return;
+        reportInProgress = true;
         try
         {
-            string path = IssueReport.Create(input.Text);
+            string inputFolder = input.Text;
+            string path = await Task.Run(() => IssueReport.Create(inputFolder));
+            if (closed) return;
             string details = Localization.T("Report to") + ": " + AppInfo.BugEmail
                 + "\n" + Localization.T("Attachment") + ": " + path
                 + "\n" + Localization.T("Size") + ": "
@@ -14,7 +18,7 @@ sealed partial class MainWindow
                 + "\n\n" + Localization.T("Review the logs before sending.");
             var dialog = new ContentDialog
             {
-                XamlRoot = navigation.XamlRoot,
+                XamlRoot = Content?.XamlRoot,
                 Title = Localization.T("Report issue"),
                 Content = details,
                 PrimaryButtonText = Localization.T("Open email with attachment"),
@@ -36,7 +40,7 @@ sealed partial class MainWindow
                     { UseShellExecute = true });
                 await new ContentDialog
                 {
-                    XamlRoot = navigation.XamlRoot,
+                    XamlRoot = Content?.XamlRoot,
                     Title = Localization.T("Email client unavailable"),
                     Content = Localization.T("The report was saved. Attach it manually to an email to")
                         + " " + AppInfo.BugEmail + ".\n\n" + path,
@@ -47,14 +51,20 @@ sealed partial class MainWindow
         catch (Exception ex)
         {
             CrashReporter.Record(ex, "ReportIssueAsync");
-            await new ContentDialog
+            if (closed) return;
+            try
             {
-                XamlRoot = navigation.XamlRoot,
-                Title = Localization.T("Report issue"),
-                Content = ex.Message,
-                CloseButtonText = "OK"
-            }.ShowAsync();
+                await new ContentDialog
+                {
+                    XamlRoot = Content?.XamlRoot,
+                    Title = Localization.T("Report issue"),
+                    Content = ex.Message,
+                    CloseButtonText = "OK"
+                }.ShowAsync();
+            }
+            catch (Exception) { }
         }
+        finally { reportInProgress = false; }
     }
 
     static Task<uint> OpenEmailDraftAsync(string path)

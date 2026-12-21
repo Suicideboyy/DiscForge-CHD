@@ -1,0 +1,1 @@
+P1.3+P1.4 DEV: Stop Now não bloqueante com limpeza/restart, fechamento normal, metadados/capa durante extração, restauração automática da fila, matriz CHD EN/PT, configurações reorganizadas, changelog 2.7.0 DEV com 10 tópicos, resíduos DEV limpos; 203 testes, revisão P0=P1=P2=P3=0, gate 36/36 e produção 2.7.0 intacta; sem commit/push.

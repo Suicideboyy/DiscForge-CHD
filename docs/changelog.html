@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DiscForge CHD version history, including the 2.8.0 release highlights and previous versions.">
+  <title>Changelog — DiscForge CHD</title>
+  <link rel="icon" href="assets/discforge-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="DiscForge CHD home">
+        <img src="assets/discforge-logo.png" width="34" height="34" alt="">
+        <span>DiscForge CHD<small>Windows x64 · Version 2.8.0</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="changelog.html" aria-current="page">Changelog</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="breadcrumbs"><a href="index.html">Home</a> / Changelog</p>
+    <section aria-labelledby="title">
+      <h1 id="title">Changelog</h1>
+      <p class="lead">Release history for DiscForge CHD. Features and bug fixes since the first C# release are listed in the application's About page.</p>
+    </section>
+
+    <section class="section" aria-label="Version history">
+      <article class="release current">
+        <h2>2.8.0 <span class="meta">— 20 December 2026</span></h2>
+        <ul>
+          <li>Redesigned and responsive user interface.</li>
+          <li>Preset and custom conversion profiles.</li>
+          <li>Optimized CHDman builds and intelligent CPU selection.</li>
+          <li>Improved conversion pipeline and queue management.</li>
+          <li>Enhanced archive extraction and memory management.</li>
+          <li>Incremental file analysis and reduced disk activity.</li>
+          <li>Online game identification and metadata.</li>
+          <li>Enhanced game cover viewer and cover export.</li>
+          <li>Real-time progress, activity log and system telemetry.</li>
+          <li>Improved stability, compatibility and usability.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <h2>2.7.0 <span class="meta">— 5 October 2026</span></h2>
+        <ul>
+          <li>Fluent shell: sidebar navigation replaces tabs, with a compact title bar and a Mica backdrop.</li>
+          <li>Conversion page reorganized as a responsive Bento: input, CPU and disk tiles, game card and performance chart.</li>
+          <li>Commands grouped by role: start conversion, stop, and open the output are distinct at a glance.</li>
+          <li>The layout follows the window; the navigation pane collapses and cards, commands and chart captions restack.</li>
+          <li>Accessible names and help text on every control; buttons keep native hover and pressed feedback.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <h2>2.6.2 <span class="meta">— 5 October 2026</span></h2>
+        <ul><li>Offline telemetry sparklines for CPU, disk and stage rendered locally; the textual values remain the accessible source.</li></ul>
+      </article>
+
+      <article class="release">
+        <h2>2.6.1 <span class="meta">— 1 October 2026</span></h2>
+        <ul>
+          <li>Fixed maximized content clipping and background coverage.</li>
+          <li>Metadata and covers can load from archive entries before extraction, including ZIP.</li>
+          <li>CHD v4 warns against use on current devices; prefer CHD v5.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <h2>2.6.0 <span class="meta">— 1 October 2026</span></h2>
+        <ul>
+          <li>Coordinated dark Bento interface inspired by UI/UX Pro Max, native controls and clearer game cards.</li>
+          <li>Animations respect the Windows setting; keyboard shortcut for starting conversion.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <h2>2.5.1 <span class="meta">— 30 September 2026</span></h2>
+        <ul><li>Game panel shows available release date, current format and size instead of technical paths and lookup messages.</li></ul>
+      </article>
+
+      <article class="release">
+        <h2>2.5.0 <span class="meta">— 30 September 2026</span></h2>
+        <ul>
+          <li>Missing codec selections are explained before conversion.</li>
+          <li>Compatibility with older devices: CHD v4 with fixed zlib and media-specific hunks.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <h2>2.4.0 <span class="meta">— 30 September 2026</span></h2>
+        <ul>
+          <li>Removed the 7-Zip application/DLL and its packaging dependency.</li>
+          <li>Per-archive memory/capacity checks, disk fallback with reason, owned-workspace cleanup and final CHD output on disk.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <h2>2.3.0 <span class="meta">— 29 September 2026</span></h2>
+        <ul>
+          <li>Classified PS1/PS2 from disc boot information before conversion; automatic and manual modes enforce the detected system.</li>
+          <li>Safe multi-track BIN reconstruction, English/Portuguese UI, settings reset, codec/hunk help and diagnostic email draft.</li>
+          <li>Bounded crash/session logs and a 10 MB report bundle; existing outputs are checked after extraction to validate the system.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <h2>2.2.0 <span class="meta">— 26 September 2026</span></h2>
+        <ul>
+          <li>Corrected process-local CPU and I/O indicators, including encoder/extractor children.</li>
+          <li>Safe multi-track BIN conversion and distinct output names for game revisions.</li>
+          <li>Immediate cancellation with temporary cleanup and source preservation.</li>
+          <li>Remembered input folder, optimized default output, codec checkboxes and tool settings.</li>
+          <li>PS1 covers and refreshed visual controls.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <h2>2.1.0 <span class="meta">— 26 September 2026</span></h2>
+        <ul>
+          <li>Modern card-based interface, adaptive layout and collapsible advanced options.</li>
+          <li>Contextual help for conversion settings and performance indicators.</li>
+          <li>DiscForge CHD name, custom icon and visible build date; portable archive separated into app, documentation and licenses.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <h2>2.0.0 <span class="meta">— 25 September 2026</span></h2>
+        <ul>
+          <li>WinUI 3 interface and game details/cover panel.</li>
+          <li>Preserved path/link validation, resume and CHD verification.</li>
+          <li>Portable release with runtimes; .NET 10/C# 14, System.Text.Json, HttpClient and structured process arguments.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <h2>1.3.0 <span class="meta">— 21 September 2026</span></h2>
+        <ul>
+          <li>Cover lookup during identification, including retries after temporary failures.</li>
+          <li>Per-entry timer, CPU and disk throughput/activity metrics.</li>
+          <li>Automatic thread count, rounded interface and in-app changelog limited to features and fixes since 1.2.0.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <h2>1.2.1 <span class="meta">— 21 September 2026</span></h2>
+        <ul><li>Split C# source into modules by responsibility; confirmed reference CHDs match 1.2.0 by SHA-256.</li></ul>
+      </article>
+
+      <article class="release">
+        <h2>1.2.0 <span class="meta">— 20 September 2026</span></h2>
+        <ul>
+          <li>Converted BAT/PowerShell conversion logic to C#.</li>
+          <li>Direct chdman execution without console windows; preserved platform, folders, codecs, hunks, threads, covers and About tab.</li>
+          <li>Archive resume check, multi-track CUE preservation, orphan BIN rejection and verified output publication.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <h2>1.1.0 <span class="meta">— 20 September 2026</span></h2>
+        <ul>
+          <li>Game panel, covers, About and changelog.</li>
+          <li>Fixed numbered BIN track interpretation.</li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="notice">The in-app changelog starts at version 1.2.0 and excludes internal refactoring and formatting changes. Full repository history is available on <a href="https://github.com/Suicideboyy/DiscForge-CHD/commits/master">GitHub</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>DiscForge CHD 2.8.0 · Windows x64 portable</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="download.html">Download</a>
+        <a href="documentation.html">Documentation</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD">GitHub</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD/issues">Issues</a>
+        <a href="https://github.com/Suicideboyy/DiscForge-CHD/blob/master/THIRD-PARTY.md">Licenses</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

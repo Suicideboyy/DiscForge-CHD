@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://discforge.local/contracts/p10/profiles.schema.json",
+  "title": "DiscForge CHD P1.0 centralized profile catalog",
+  "type": "object",
+  "required": ["schemaVersion", "profiles"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "profiles": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["kind", "name", "verify", "threadsAuto"],
+        "properties": {
+          "kind": {
+            "enum": ["Ps1Performance", "Ps1Smallest", "Ps2Performance", "Ps2Smallest", "LegacyV4", "Manual"]
+          },
+          "name": { "type": "string", "minLength": 1 },
+          "verify": { "const": true },
+          "threadsAuto": { "type": "boolean" },
+          "warning": { "type": "string" },
+          "variants": {
+            "type": "object",
+            "properties": {
+              "cd": { "$ref": "#/$defs/variant" },
+              "dvd": { "$ref": "#/$defs/variant" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "variant": {
+      "type": "object",
+      "required": ["command", "chdVersion", "codecs", "hunk"],
+      "properties": {
+        "command": { "enum": ["createcd", "createdvd"] },
+        "chdVersion": { "enum": [4, 5] },
+        "codecs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "enum": ["cdlz", "cdzs", "cdzl", "cdfl", "lzma", "zstd", "zlib", "flac", "huff"] }
+        },
+        "hunk": { "type": "integer", "minimum": 2048, "maximum": 1048576 },
+        "usesWrapper": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -104,7 +104,8 @@ sealed class SystemPerformance : IDisposable
             if (lastTime != default && seconds > 0)
             {
                 double cpuSeconds = (cpu - lastCpu).TotalSeconds;
-                sample.CpuPercent = Math.Clamp(cpuSeconds / seconds / Environment.ProcessorCount * 100, 0, 100);
+                sample.CpuPercent = Math.Clamp(cpuSeconds / seconds
+                    / Math.Max(1, MachineInfo.LogicalProcessors) * 100, 0, 100);
                 sample.ReadBytesPerSecond = read >= lastRead ? (read - lastRead) / seconds : null;
                 sample.WriteBytesPerSecond = write >= lastWrite ? (write - lastWrite) / seconds : null;
             }

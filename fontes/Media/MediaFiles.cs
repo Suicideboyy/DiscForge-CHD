@@ -26,6 +26,39 @@ static class MediaFiles
         return m.Success ? m.Groups[1].Value : null;
     }
 
+    /// <summary>Expected next track path for a numbered BIN track group, if it does
+    /// not exist yet. Recorded as a negative dependency to detect added tracks.</summary>
+    public static string MissingNextTrack(IEnumerable<string> tracks)
+    {
+        string directory = "", prefix = "", suffix = "", format = "";
+        var present = new HashSet<int>();
+        foreach (string track in tracks ?? Enumerable.Empty<string>())
+        {
+            var match = Regex.Match(Path.GetFileName(track),
+                @"(?i)^(?<prefix>.*\(Track\s+)(?<num>\d+)(?<suffix>\)\.bin)$");
+            if (!match.Success) continue;
+            if (!int.TryParse(match.Groups["num"].Value, out int number) || number <= 0) continue;
+            if (directory.Length == 0)
+            {
+                directory = Path.GetDirectoryName(track) ?? "";
+                prefix = match.Groups["prefix"].Value;
+                suffix = match.Groups["suffix"].Value;
+                string rawNumber = match.Groups["num"].Value;
+                format = rawNumber.StartsWith("0", StringComparison.Ordinal)
+                    ? "D" + rawNumber.Length : "";
+            }
+            present.Add(number);
+        }
+        if (present.Count == 0 || directory.Length == 0) return "";
+        int next = 1;
+        while (present.Contains(next)) next++;
+        string nextNumber = format.Length > 0
+            ? next.ToString(format, CultureInfo.InvariantCulture)
+            : next.ToString(CultureInfo.InvariantCulture);
+        string nextPath = Path.Combine(directory, prefix + nextNumber + suffix);
+        return File.Exists(nextPath) ? "" : nextPath;
+    }
+
     // Rebuild only track start indices. Without the original CUE, pregaps and additional
     // indices cannot be recovered, so this is for playback rather than archival use.
     public static List<string> ReconstructTrackCues(IEnumerable<string> files, string root)
@@ -63,7 +96,7 @@ static class MediaFiles
                 if (info.Length == 0 || info.Length % 2352 != 0)
                     throw new IOException("BIN track does not use 2352-byte RAW sectors: " + info.Name);
 
-                int mode = ReadRawMode(track.Path, 300);
+                int mode = ReadRawMode(track.Path, RawProbeSectors);
 
                 string kind = mode > 0 ? "MODE" + mode + "/2352" : "AUDIO";
                 if (track.Number == 1 && kind == "AUDIO")
@@ -114,6 +147,7 @@ static class MediaFiles
         Dictionary<string, string> cueTexts)
     {
         var list = files.Where(IsDiscImage).OrderBy(NaturalSortKey, Paths).ToList();
+        var known = new HashSet<string>(list, Paths);
         var companions = new HashSet<string>(Paths);
         var result = new List<DiscInput>();
         var tracks = new HashSet<string>(Paths);
@@ -122,7 +156,7 @@ static class MediaFiles
             string text = cueTexts == null ? File.ReadAllText(cue) : cueTexts[cue];
             foreach (string p in ReadCueReferences(text, cue, root))
             {
-                if (!list.Contains(p, Paths))
+                if (!known.Contains(p))
                     throw new IOException("Referenced track not found: " + Path.GetFileName(p));
 
                 companions.Add(p);
@@ -147,11 +181,15 @@ static class MediaFiles
         return m.Success ? Int64.Parse(Regex.Replace(m.Groups[1].Value, @"\D", "")) : 0;
     }
 
+    public const int RawProbeSectors = 300;
+
     // Share RAW sector validation across classification, reconstruction and encoding.
-    public static int ReadRawMode(string path, int sectors = 1)
+    // allowPartial lets the early metadata probe read a still-growing 64 KiB prefix.
+    public static int ReadRawMode(string path, int sectors = RawProbeSectors, bool allowPartial = false)
     {
-        using var stream = File.OpenRead(path);
-        if (stream.Length == 0 || stream.Length % 2352 != 0) return 0;
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read,
+            FileShare.ReadWrite | FileShare.Delete);
+        if (stream.Length == 0 || (!allowPartial && stream.Length % 2352 != 0)) return 0;
         Span<byte> header = stackalloc byte[16];
         for (long index = 0; index < Math.Min(stream.Length / 2352, sectors); index++)
         {
@@ -164,15 +202,5 @@ static class MediaFiles
         return 0;
     }
 
-    public static string NormalizeSerial(string text)
-    {
-        var set = new HashSet<string>();
-        foreach (Match m in Regex.Matches((text ?? "").ToUpperInvariant(),
-            @"(?<![A-Z0-9])([A-Z]{4})[-_ ]?([0-9]{3})[. _-]?([0-9]{2})(?![A-Z0-9])"))
-        {
-            set.Add(m.Groups[1].Value + "-" + m.Groups[2].Value + m.Groups[3].Value);
-        }
-
-        return set.Count == 1 ? set.First() : "";
-    }
+    public static string NormalizeSerial(string text) => SerialNormalizer.Normalize(text);
 }

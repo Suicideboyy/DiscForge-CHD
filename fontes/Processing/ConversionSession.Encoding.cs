@@ -8,7 +8,10 @@ sealed partial class ConversionSession
         var game = Identify(source, media);
         try
         {
+            ProgressStage(ProgressTracker.Preparing, null, true);
+            Say("Analyzing: " + Path.GetFileName(source));
             string input = media.Path;
+            bool ambiguousMedia = false;
             bool chd = MediaFiles.Extension(input) == ".chd";
             long original = new FileInfo(input).Length, oldHunk = 0;
             string folder = Path.Combine(_workingDirectory, "disc-" + (index + 1));
@@ -34,6 +37,8 @@ sealed partial class ConversionSession
 
                 game.Detection = "CHD metadata";
                 Say("Extracting: " + Path.GetFileName(input));
+                ProgressStage(ProgressTracker.Extracting, 0);
+                SetToolStage(ProgressTracker.Extracting);
                 if (game.Type == "CD")
                 {
                     input = Path.Combine(folder, "disc.cue");
@@ -46,6 +51,8 @@ sealed partial class ConversionSession
                     await toolRunner.RequireSuccessAsync("chdman.exe", true, "extractdvd", "-i", media.Path,
                         "-o", input).ConfigureAwait(false);
                 }
+                ClearToolStage();
+                ProgressStage(ProgressTracker.Extracting, 1.0);
                 ClassifyAndEnrich(game, input, null, folder);
             }
             else if (MediaFiles.Extension(input) == ".cue")
@@ -83,20 +90,32 @@ sealed partial class ConversionSession
                 else if (original > 0 && original % 2048 == 0)
                 {
                     mode = "MODE1/2048";
-                    if (game.Type.Length == 0)
-                    {
-                        game.Type = original <= 400L * 1024 * 1024 ? "CD" : "DVD";
-                        game.Detection = "Heuristic: 2048-byte sectors; 400 MiB threshold";
-                    }
-                    else
-                    {
-                        game.Detection = "Serial " + game.Serial + " / " + game.Lookup;
-                    }
+                    // Content detection always wins over provisional catalog metadata.
+                    game.Type = QueueAnalyzer.DetectIsoMedia(game.System, 0, original);
+                    if (game.Type.Length == 0) game.Type = "CD";
+                    ambiguousMedia = game.System == "PS2";
+                    game.Detection = "Content media: " + game.Type + " (" + original + " bytes)";
+                    if (!string.IsNullOrWhiteSpace(game.Serial) && !string.IsNullOrWhiteSpace(game.Lookup))
+                        game.Detection += " · serial " + game.Serial;
                 }
                 else
                 {
                     throw new IOException(("Image has no recognizable 2048/2352-byte sectors. For "
                         + "multitrack/audio BIN images, provide the original CUE."));
+                }
+
+                if (!string.IsNullOrEmpty(_settings.ForceMedia) && game.Type != _settings.ForceMedia)
+                {
+                    if (ambiguousMedia && game.System == "PS2")
+                    {
+                        game.Type = _settings.ForceMedia;
+                        game.Detection += " · manual override: " + game.Type;
+                    }
+                    else
+                    {
+                        throw new IOException("Selected media " + _settings.ForceMedia
+                            + " does not match detected " + game.Type + ".");
+                    }
                 }
 
                 if (game.Type == "CD")
@@ -107,6 +126,12 @@ sealed partial class ConversionSession
                     File.WriteAllText(input, "FILE \"" + relative + "\" BINARY\r\n  TRACK 01 " + mode
                         + "\r\n    INDEX 01 00:00:00\r\n", new UTF8Encoding(false));
                 }
+            }
+
+            if (!string.IsNullOrEmpty(_settings.ForceMedia) && game.Type != _settings.ForceMedia)
+            {
+                throw new IOException("Selected media " + _settings.ForceMedia
+                    + " does not match detected " + game.Type + ".");
             }
 
             if (game.System == "PS1" && game.Type != "CD")
@@ -139,20 +164,39 @@ sealed partial class ConversionSession
                 hunk = game.Type == "CD" ? 9792 : 2048;
                 codecs = game.Type == "CD" ? "cdzl" : "zlib";
             }
-            Say("Tipo: " + game.Type + " | Hunk: " + hunk + " | Codecs: " + codecs);
+            string encoderCommand = game.Type == "CD" ? "createcd" : "createdvd";
+            int targetVersion = _settings.LegacyCompatibility ? 4 : 5;
+            string entryConfiguration = ConfigurationLog.BuildEntry(_settings, game.Type, encoderCommand,
+                targetVersion, codecs, hunk, _settings.LegacyCompatibility,
+                ExtractionMemoryPolicy.CurrentLimitBytes, BundledTools.Selection);
+            if (!string.Equals(entryConfiguration, lastEntryConfiguration, StringComparison.Ordinal))
+            {
+                lastEntryConfiguration = entryConfiguration;
+                Say("Entry configuration: " + entryConfiguration);
+            }
             Show(game);
             string candidate = Path.Combine(folder, "encoded.chd");
             Say("Compressing: " + game.Title);
-            await toolRunner.RequireSuccessAsync("chdman.exe", true, game.Type == "CD" ? "createcd"
-                : "createdvd", "-i", input, "-o", candidate, "-hs", hunk.ToString(), "-c", codecs, "-np",
+            Say("Encoder: chdman " + encoderCommand + " -i " + Path.GetFileName(input) + " -o "
+                + Path.GetFileName(candidate) + " -hs " + hunk + " -c " + codecs + " -np " + _settings.Threads);
+            ProgressStage(ProgressTracker.Converting, 0);
+            SetToolStage(ProgressTracker.Converting);
+            await toolRunner.RequireSuccessAsync("chdman.exe", true, encoderCommand, "-i", input,
+                "-o", candidate, "-hs", hunk.ToString(), "-c", codecs, "-np",
                 _settings.Threads.ToString()).ConfigureAwait(false);
+            ClearToolStage();
+            ProgressStage(ProgressTracker.Converting, 1.0);
             // Write a real v4 container before checking and publishing the output.
             if (_settings.LegacyCompatibility)
             {
                 string legacy = Path.Combine(folder, "compatible.chd");
                 Say("Converting to CHD v4 / zlib: " + game.Title);
+                ProgressStage(ProgressTracker.Converting, null, true); // v4 wrapper progress is not assumed
+                SetToolStage(ProgressTracker.Converting);
                 await toolRunner.RequireSuccessAsync("chd-v4.exe", true, candidate, legacy)
                     .ConfigureAwait(false);
+                ClearToolStage();
+                ProgressStage(ProgressTracker.Converting, 1.0);
                 candidate = legacy;
             }
             if (!_settings.LegacyCompatibility && chd && new FileInfo(media.Path).Length <= new FileInfo(candidate).Length
@@ -167,29 +211,51 @@ sealed partial class ConversionSession
             try
             {
                 Engine.ThrowIfCancelled();
-                File.Copy(candidate, pending, false);
+                ProgressStage(ProgressTracker.Verifying, 0);
+                CopyCancellable(candidate, pending, Engine.Token,
+                    fraction => ProgressStage(ProgressTracker.Verifying, fraction * 0.25));
                 Say("Verifying: " + game.Title);
+                ProgressStage(ProgressTracker.Verifying, 0.25);
+                SetToolStage(ProgressTracker.Verifying, fraction => 0.25 + fraction * 0.75);
                 await toolRunner.RequireSuccessAsync("chdman.exe", true, "verify", "-i",
                     pending).ConfigureAwait(false);
+                ClearToolStage();
                 Engine.ThrowIfCancelled();
+                Say("Promoting: " + game.Title);
+                ProgressStage(ProgressTracker.Promoting, 0);
                 FileSystemPaths.EnsureNoLinks(output);
                 File.Move(pending, output);
+                ProgressStage(ProgressTracker.Promoting, 1.0);
             }
             finally
             {
+                try
+                {
+                    for (int attempt = 0; attempt < 5 && File.Exists(pending); attempt++)
+                    {
+                        if (attempt > 0) Thread.Sleep(50);
+                        try { File.Delete(pending); }
+                        catch (IOException) { }
+                        catch (UnauthorizedAccessException) { }
+                    }
+                }
+                catch (Exception) { }
                 if (File.Exists(pending))
                 {
-                    File.Delete(pending);
+                    try { Say("Warning: temporary output could not be removed: " + Path.GetFileName(pending)); }
+                    catch (Exception) { }
                 }
             }
 
             long final = new FileInfo(output).Length;
+            CoverSidecarWriter.TrySave(_settings, game, output, Say);
             Say("Saved: " + output + " | Original: " + original + " bytes | CHD: " + final + " bytes"
                 + (packed > 0 ? " | Archive: " + packed + " bytes" : ""));
             game.Status = "COMPLETED";
             UpdateOutputFacts(game, output);
             game.Detail = "Verified CHD; " + final + " bytes";
             Show(game);
+            Say("Done: " + game.Title + " | " + game.CurrentFormat + " | " + final + " bytes");
             return output;
         }
         catch (OperationCanceledException)
@@ -221,8 +287,26 @@ sealed partial class ConversionSession
 
     void ClassifyAndEnrich(GameInfo game, string path, string cue, string root)
     {
-        game.System = SystemClassifier.Detect(path, cue, root, out string bootSerial);
-        if (string.IsNullOrEmpty(game.Serial)) game.Serial = bootSerial;
+        var identity = SystemClassifier.DetectIdentity(path, cue, root);
+        game.System = identity.System;
+        if (!string.IsNullOrWhiteSpace(identity.VolumeLabel)) game.VolumeLabel = identity.VolumeLabel;
+        if (string.IsNullOrWhiteSpace(game.Type) && !string.IsNullOrWhiteSpace(identity.Media))
+            game.Type = identity.Media;
+        if (!string.IsNullOrWhiteSpace(identity.OriginalSerial))
+        {
+            game.OriginalSerial = identity.OriginalSerial;
+            game.Serial = SerialNormalizer.Normalize(identity.OriginalSerial);
+        }
+        else if (string.IsNullOrEmpty(game.Serial) && !string.IsNullOrEmpty(identity.Serial))
+        {
+            game.Serial = identity.Serial;
+            if (string.IsNullOrEmpty(game.OriginalSerial)) game.OriginalSerial = identity.Serial;
+        }
+        else if (!string.IsNullOrEmpty(game.Serial))
+        {
+            game.Serial = SerialNormalizer.Normalize(game.Serial);
+            if (string.IsNullOrEmpty(game.OriginalSerial)) game.OriginalSerial = game.Serial;
+        }
         if (game.System.Length == 0)
         {
             throw new IOException("PS1/PS2 system is unknown; SYSTEM.CNF could not be verified.");
@@ -233,7 +317,8 @@ sealed partial class ConversionSession
             throw new IOException("Disc is " + game.System + ", but " + _settings.Platform
                 + " was selected. Enable automatic system detection to convert both.");
         }
-
-        Enrich(game);
+        game.Lookup = "";
+        game.Status = "PROCESSING";
+        Show(game);
     }
 }
